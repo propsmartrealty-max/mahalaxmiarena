@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {}
   const cfg = getDomainConfig(host);
   return {
-    title: `Kohinoor The Arena Pimpri | Luxury Flats in PCMC`,
-    description: `Kohinoor The Arena in Pimpri Chinchwad. Premium 2, 3 & 4 BHK residences by Kohinoor Group in an 80,000 sq.ft. sports township.`,
+    title: `Kohinoor The Arena Pimpri | Luxury 2, 3 & 4 BHK Flats PCMC`,
+    description: `Kohinoor The Arena Pimpri: Luxury 2, 3 & 4 BHK homes with 80,000 sq ft sports arena by ILESEUM. Near PCMC Metro & KWT. MahaRERA approved. Enquire today!`,
     alternates: { canonical: `${cfg.canonical}/kohinoor-the-arena-pimpri` },
   };
 }

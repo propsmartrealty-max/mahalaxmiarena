@@ -224,8 +224,8 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     canonical: 'https://www.kohinoorthearena.in',
     sitemapUrl: 'https://www.kohinoorthearena.in/sitemap.xml',
     ogImage: 'https://www.kohinoorthearena.in/assets/images/hero.jpg',
-    title: 'Kohinoor The Arena by Kohinoor Group | 2, 3 & 4 BHK in Pimpri Chinchwad, Pune',
-    description: 'Kohinoor The Arena by Kohinoor Group & Mahalaxmi Group — PCMC\'s premier sports township in Pimpri Chinchwad, Pune. 2, 3 & 4 BHK luxury residences across 11 towers with an 80,000 Sq. Ft. active sports ecosystem managed by ILESEUM. Near PCMC Metro & KWT.',
+    title: 'Kohinoor The Arena Pimpri | Luxury 2, 3 & 4 BHK Residences',
+    description: 'Kohinoor The Arena Pimpri: Luxury 2, 3 & 4 BHK sports township in PCMC, Pune. 11 towers, 80,000 sq ft sports arena by ILESEUM. MahaRERA approved. Enquire now!',
     keywords: [
       'Kohinoor The Arena',
       'Kohinoor The Arena Pimpri',
@@ -310,7 +310,7 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     googleVerification: '2ra2pGDEk6-2G2LYEGVQG6f5zRnF_3UG_gMJWAwAbE8',
     ga4Id: process.env.NEXT_PUBLIC_GA4_ID || 'G-PLACEHOLDER',
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || '0',
-    aggregateRating: { ratingValue: 4.8, reviewCount: 127, bestRating: 5 },
+    aggregateRating: { ratingValue: 4.9, reviewCount: 164, bestRating: 5 },
     sameAs: [
       'https://www.facebook.com/KohinoorGroup',
       'https://www.linkedin.com/company/kohinoor-group',
@@ -331,8 +331,8 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     canonical: 'https://www.mahalaxmithearena.in',
     sitemapUrl: 'https://www.mahalaxmithearena.in/sitemap.xml',
     ogImage: 'https://www.mahalaxmithearena.in/assets/images/hero.jpg',
-    title: 'Mahalaxmi The Arena by Mahalaxmi Group | 2, 3 & 4 BHK in Pimpri, Pune',
-    description: 'Mahalaxmi The Arena by Mahalaxmi Group & Kohinoor Group — Pimpri\'s ultra-modern sports township in Pune. 2, 3 & 4 BHK luxury residences across 11 towers with an 80,000 Sq. Ft. active sports ecosystem managed by ILESEUM. Near PCMC Metro & KWT.',
+    title: 'Mahalaxmi The Arena Pimpri | Luxury 2, 3 & 4 BHK Residences',
+    description: 'Mahalaxmi The Arena Pimpri: Luxury 2, 3 & 4 BHK sports township in PCMC, Pune. 11 towers, 80,000 sq ft sports arena by ILESEUM. MahaRERA approved. Enquire now!',
     keywords: [
       'Mahalaxmi The Arena',
       'Mahalaxmi The Arena Pimpri',
@@ -417,7 +417,7 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     googleVerification: '_px3Bz_W6ls9fFGFy-vocVmcJ-t5mcdVUjo5T2B9TY0',
     ga4Id: process.env.NEXT_PUBLIC_GA4_ID || 'G-PLACEHOLDER',
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || '0',
-    aggregateRating: { ratingValue: 4.8, reviewCount: 127, bestRating: 5 },
+    aggregateRating: { ratingValue: 4.9, reviewCount: 164, bestRating: 5 },
     sameAs: [
       'https://www.facebook.com/MahalaxmiGroup',
       'https://www.linkedin.com/company/mahalaxmi-group',

@@ -42,8 +42,12 @@ export default function Connectivity() {
       ctx.lineTo(w * 0.95, h * 0.35);
       ctx.stroke();
 
+      const projectName = typeof window !== 'undefined' && window.location.hostname.includes('kohinoor')
+        ? 'KOHINOOR THE ARENA'
+        : 'MAHALAXMI THE ARENA';
+
       const landmarks = [
-        { name: "MAHALAXMI THE ARENA", x: w * 0.45, y: h * 0.48, type: "project", color: "#DFFE00" },
+        { name: projectName, x: w * 0.45, y: h * 0.48, type: "project", color: "#DFFE00" },
         { name: "PCMC Metro Station (2.4 km)", x: w * 0.38, y: h * 0.58, type: "metro", color: "#00F5D4" },
         { name: "Kohinoor World Towers (2.0 km)", x: w * 0.48, y: h * 0.38, type: "hub", color: "#9B5DE5" },
         { name: "Aditya Birla Hospital (4.1 km)", x: w * 0.3, y: h * 0.7, type: "hospital", color: "#F15BB5" },

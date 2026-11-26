@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {}
   const cfg = getDomainConfig(host);
   return {
-    title: `Mahalaxmi The Arena Pimpri | Premium Sports Township`,
-    description: `Mahalaxmi The Arena in Pimpri. A premium 2, 3 & 4 BHK lifestyle project by Mahalaxmi Group in PCMC, Pune.`,
+    title: `Mahalaxmi The Arena Pimpri | Luxury 2, 3 & 4 BHK Homes PCMC`,
+    description: `Mahalaxmi The Arena Pimpri: Luxury 2, 3 & 4 BHK homes with 80,000 sq ft sports arena by ILESEUM. Near PCMC Metro & KWT. MahaRERA approved. Enquire today!`,
     alternates: { canonical: `${cfg.canonical}/mahalaxmi-the-arena-pimpri` },
   };
 }

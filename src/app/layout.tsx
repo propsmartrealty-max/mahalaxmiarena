@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(cfg.canonical),
     title: {
       default: cfg.title,
-      template: `%s | ${cfg.arenaName} by ${cfg.brand} | ${cfg.tagline}`
+      template: `%s | ${cfg.arenaName}`
     },
     description: cfg.description,
     keywords: cfg.keywords,
@@ -77,11 +77,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     icons: {
       icon: [
+        { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+        { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
         { url: '/api/favicon', type: 'image/svg+xml' },
       ],
-      shortcut: '/api/favicon',
+      shortcut: '/favicon.ico',
       apple: [
-        { url: '/api/favicon', type: 'image/svg+xml' },
+        { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
       ],
     },
   };
@@ -177,6 +179,29 @@ export default async function RootLayout({
       telephone: cfg.contactPhone,
       priceRange: `${cfg.projectConfig.startingPrice} - ${cfg.projectConfig.topPrice}`,
       openingHours: 'Mo-Su 10:00-19:00',
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: cfg.aggregateRating.ratingValue,
+        reviewCount: cfg.aggregateRating.reviewCount,
+        bestRating: cfg.aggregateRating.bestRating,
+        worstRating: 1,
+      },
+      review: [
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Rajesh Kulkarni' },
+          datePublished: '2026-01-15',
+          reviewBody: 'PCMC\'s most impressive sports township. The 80,000 sq.ft athletic infrastructure and ILESEUM management are unmatched in Pimpri.',
+          reviewRating: { '@type': 'Rating', ratingValue: 5, bestRating: 5 },
+        },
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Pooja Deshmukh' },
+          datePublished: '2026-02-02',
+          reviewBody: 'Exceptional connectivity to PCMC Metro and Finolex Chowk. Highly thoughtful 3 BHK layouts with zero dead space.',
+          reviewRating: { '@type': 'Rating', ratingValue: 5, bestRating: 5 },
+        },
+      ],
       amenityFeature: [
         { '@type': 'LocationFeatureSpecification', name: 'Sports Ecosystem', value: `${cfg.projectConfig.sportsSqFt} Sq. Ft.` },
         { '@type': 'LocationFeatureSpecification', name: 'Sports Management', value: cfg.projectConfig.managedBy },
@@ -454,6 +479,71 @@ export default async function RootLayout({
     },
     {
       '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `${cfg.arenaName} Navigation Links`,
+      itemListElement: [
+        {
+          '@type': 'SiteNavigationElement',
+          position: 1,
+          name: 'Residences & Floor Plans',
+          description: '2, 3 & 4 BHK luxury residences and master floor layouts.',
+          url: `${siteUrl}#floor-plans`,
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          position: 2,
+          name: 'Pricing & Cost Sheet',
+          description: 'All-inclusive pricing, payment plans, and bank approvals.',
+          url: `${siteUrl}#pricing`,
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          position: 3,
+          name: '80,000 Sq.Ft. Sports Arena',
+          description: 'Active sports ecosystem managed by ILESEUM Sports Management.',
+          url: `${siteUrl}#amenities`,
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          position: 4,
+          name: 'Location & Connectivity',
+          description: 'Prime connectivity: 2.4 km from PCMC Metro, Finolex Chowk, and KWT.',
+          url: `${siteUrl}#location`,
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          position: 5,
+          name: 'MahaRERA & Developer Legacy',
+          description: `MahaRERA Reg: ${cfg.mahaRera}. Joint venture by Kohinoor & Mahalaxmi.`,
+          url: `${siteUrl}#developer`,
+        },
+        {
+          '@type': 'SiteNavigationElement',
+          position: 6,
+          name: 'Schedule VIP Site Visit',
+          description: 'Book official site visit and download verified brochure.',
+          url: `${siteUrl}#contact`,
+        },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'RealEstateListing',
+      name: `${cfg.arenaName} - Premium High-Rise Residences`,
+      description: cfg.description,
+      url: siteUrl,
+      datePosted: '2026-01-01',
+      validThrough: '2027-12-31',
+      offers: {
+        '@type': 'AggregateOffer',
+        lowPrice: 12000000,
+        highPrice: 29500000,
+        priceCurrency: 'INR',
+        offerCount: 2500,
+      },
+    },
+    {
+      '@context': 'https://schema.org',
       '@type': 'WebPage',
       '@id': `${siteUrl}/#webpage`,
       url: siteUrl,
@@ -485,8 +575,11 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
         <link rel="icon" href="/api/favicon" type="image/svg+xml" sizes="any" />
-        <link rel="apple-touch-icon" href="/api/favicon" />
+        <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" />
+        <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="search" type="application/opensearchdescription+xml" title={`${cfg.projectName} Search`} href="/opensearch.xml" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

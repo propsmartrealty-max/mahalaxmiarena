@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {}
   const cfg = getDomainConfig(host);
   return {
-    title: `PCMC Premium Real Estate | Luxury Homes in Pimpri Chinchwad`,
-    description: `Discover premium real estate and luxury homes in PCMC (Pimpri Chinchwad). Buy 2, 3 & 4 BHK flats at The Arena by Kohinoor Group and Mahalaxmi Group.`,
+    title: `PCMC Premium Real Estate | Luxury Flats in Pimpri Pune`,
+    description: `PCMC Premium Real Estate: Luxury 2, 3 & 4 BHK flats in Pimpri, Pune at The Arena by Kohinoor & Mahalaxmi Group. MahaRERA approved. Schedule your VIP visit!`,
     alternates: { canonical: `${cfg.canonical}/pcmc-premium-real-estate` },
   };
 }
