@@ -43,7 +43,10 @@ export default function Calculator() {
                 <span>Property Value</span>
                 <span className="slider-value">₹ {(priceVal / 10000000).toFixed(2)} Cr</span>
               </div>
+              <label htmlFor="calc-price" className="sr-only">Property Value Slider</label>
               <input 
+                id="calc-price"
+                aria-label="Property Value in Crores"
                 type="range" 
                 min="120" 
                 max="350" 
@@ -59,7 +62,10 @@ export default function Calculator() {
                 <span>Down Payment</span>
                 <span className="slider-value">{downPercent}% (₹ {((priceVal * (downPercent / 100)) / 100000).toFixed(0)} L)</span>
               </div>
+              <label htmlFor="calc-down" className="sr-only">Down Payment Percentage Slider</label>
               <input 
+                id="calc-down"
+                aria-label="Down Payment Percentage"
                 type="range" 
                 min="10" 
                 max="50" 
@@ -75,7 +81,10 @@ export default function Calculator() {
                 <span>Loan Tenure</span>
                 <span className="slider-value">{tenureYears} Years</span>
               </div>
+              <label htmlFor="calc-tenure" className="sr-only">Loan Tenure Slider</label>
               <input 
+                id="calc-tenure"
+                aria-label="Loan Tenure in Years"
                 type="range" 
                 min="5" 
                 max="30" 
@@ -91,7 +100,10 @@ export default function Calculator() {
                 <span>Interest Rate</span>
                 <span className="slider-value">{interestRate}% p.a.</span>
               </div>
+              <label htmlFor="calc-interest" className="sr-only">Interest Rate Slider</label>
               <input 
+                id="calc-interest"
+                aria-label="Annual Interest Rate Percentage"
                 type="range" 
                 min="7.0" 
                 max="10.5" 
@@ -103,7 +115,7 @@ export default function Calculator() {
             </div>
 
             <div style={{ marginTop: "10px", fontSize: "0.85rem", color: "var(--text-muted)" }}>
-              <i className="ri-information-line" style={{ color: "var(--neon-lime)" }}></i> Assumes 8.5% annual capital appreciation & 4.2% rental yield typical of PCMC sports townships.
+              <i className="ri-information-line" aria-hidden="true" style={{ color: "var(--neon-lime)" }}></i> Assumes 8.5% annual capital appreciation & 4.2% rental yield typical of PCMC sports townships.
             </div>
           </div>
 
@@ -128,7 +140,7 @@ export default function Calculator() {
             
             {/* Overlay for Lead Capture */}
             <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(13, 8, 24, 0.4)', backdropFilter: 'blur(4px)', padding: '2rem', textAlign: 'center', zIndex: 2 }}>
-              <i className="ri-lock-2-fill" style={{ fontSize: '2.5rem', color: 'var(--neon-lime)', marginBottom: '1rem' }}></i>
+              <i className="ri-lock-2-fill" aria-hidden="true" style={{ fontSize: '2.5rem', color: 'var(--neon-lime)', marginBottom: '1rem' }}></i>
               <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>ROI Report Locked</h3>
               <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)', marginBottom: '1.5rem' }}>Get your personalized EMI, Appreciation, and Rental Yield breakdown based on a ₹{(priceVal / 10000000).toFixed(2)} Cr property.</p>
               
@@ -139,7 +151,7 @@ export default function Calculator() {
                 className="btn btn-neon"
                 style={{ width: "100%" }}
               >
-                <i className="ri-whatsapp-line"></i> Unlock Detailed Report
+                <i className="ri-whatsapp-line" aria-hidden="true"></i> Unlock Detailed Report
               </a>
             </div>
           </div>

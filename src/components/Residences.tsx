@@ -20,7 +20,7 @@ export default function Residences() {
           <button className={`residence-tab-btn ${activeTab === '3bhk_premium' ? 'active' : ''}`} onClick={() => setActiveTab('3bhk_premium')}>3 BHK Smart (986 – 1,340 Sq.Ft.)</button>
           <button className={`residence-tab-btn ${activeTab === '3bhk_grand' ? 'active' : ''}`} onClick={() => setActiveTab('3bhk_grand')}>3 BHK Grand (1,250 – 1,626 Sq.Ft.)</button>
           <button className={`residence-tab-btn ${activeTab === '4bhk' ? 'active' : ''}`} onClick={() => setActiveTab('4bhk')}>4 BHK Sky (1,600 – 2,600 Sq.Ft.)</button>
-          <button className="trigger-comparison" style={{ borderColor: "var(--neon-lime)", color: "var(--neon-lime)", fontWeight: "600", background: "transparent", border: "1px solid", padding: "8px 18px", borderRadius: "50px", cursor: "pointer", fontFamily: "inherit", fontSize: "0.85rem", letterSpacing: "0.5px", transition: "all 0.2s" }}><i className="ri-scales-3-line"></i> Compare All</button>
+          <button className="trigger-comparison" style={{ borderColor: "var(--neon-lime)", color: "var(--neon-lime)", fontWeight: "600", background: "transparent", border: "1px solid", padding: "8px 18px", borderRadius: "50px", cursor: "pointer", fontFamily: "inherit", fontSize: "0.85rem", letterSpacing: "0.5px", transition: "all 0.2s" }}><i className="ri-scales-3-line" aria-hidden="true"></i> Compare All</button>
         </div>
 
         {/*  1. 2 BHK Card  */}
@@ -54,10 +54,10 @@ export default function Residences() {
               </div>
 
               <ul className="res-highlights-list">
-                <li><i className="ri-check-double-line"></i> <span>1800 x 1200 mm Large Format Vitrified Flooring in living/dining/bedrooms</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Digital Smart Main Door Lock by Yale &amp; 7&quot; IP Video Door Phone</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Wet & Dry Kitchen Zoning with stone platform & dry balcony</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Three-track UPVC soundproof sliding windows with mosquito mesh</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>1800 x 1200 mm Large Format Vitrified Flooring in living/dining/bedrooms</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Digital Smart Main Door Lock by Yale &amp; 7&quot; IP Video Door Phone</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Wet & Dry Kitchen Zoning with stone platform & dry balcony</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Three-track UPVC soundproof sliding windows with mosquito mesh</span></li>
               </ul>
 
               <div className="res-ideal-for">
@@ -67,10 +67,10 @@ export default function Residences() {
 
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
               <button className="btn btn-neon trigger-floorplan" data-config="2 BHK Luxury" data-image="assets/images/floorplan_2bhk.jpg" data-area="830 – 1,206 Sq. Ft. RERA" data-tag="Tower A2 | 1st Residential Floor">
-                <i className="ri-layout-right-line"></i> View Floor Plan Modal
+                <i className="ri-layout-right-line" aria-hidden="true"></i> View Floor Plan Modal
               </button>
               <button className="btn btn-glass trigger-schedule">
-                <i className="ri-calendar-event-line"></i> Check Availability
+                <i className="ri-calendar-event-line" aria-hidden="true"></i> Check Availability
               </button>
             </div>
           </div>
@@ -112,10 +112,10 @@ export default function Residences() {
               </div>
 
               <ul className="res-highlights-list">
-                <li><i className="ri-check-double-line"></i> <span>Spacious Living & Dining Salon with panoramic sunset balcony</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Master suite with walk-in wardrobe space and smart home lighting</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Full-height dado tiles (1200x600mm) in all 3 premium bathrooms</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Unobstructed views overlooking the 80,000 Sq.Ft. sports turf & lagoon</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Spacious Living & Dining Salon with panoramic sunset balcony</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Master suite with walk-in wardrobe space and smart home lighting</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Full-height dado tiles (1200x600mm) in all 3 premium bathrooms</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Unobstructed views overlooking the 80,000 Sq.Ft. sports turf & lagoon</span></li>
               </ul>
 
               <div className="res-ideal-for">
@@ -125,10 +125,10 @@ export default function Residences() {
 
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
               <button className="btn btn-neon trigger-floorplan" data-config="3 BHK Smart" data-image="assets/images/floorplan_3bhk_premium.jpg" data-area="986 – 1,340 Sq. Ft. RERA" data-tag="Tower A2 | Typical Floor">
-                <i className="ri-layout-right-line"></i> View Floor Plan Modal
+                <i className="ri-layout-right-line" aria-hidden="true"></i> View Floor Plan Modal
               </button>
               <button className="btn btn-glass trigger-schedule">
-                <i className="ri-calendar-event-line"></i> Check Availability
+                <i className="ri-calendar-event-line" aria-hidden="true"></i> Check Availability
               </button>
             </div>
           </div>
@@ -170,10 +170,10 @@ export default function Residences() {
               </div>
 
               <ul className="res-highlights-list">
-                <li><i className="ri-check-double-line"></i> <span>Corner apartment orientation providing natural light on three sides</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Grand foyer entrance with dedicated shoe & wardrobe console space</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Double-glazed acoustic UPVC sliding doors opening to dual balconies</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Direct elevator access wing (3 passenger lifts at 2.5 meters/second)</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Corner apartment orientation providing natural light on three sides</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Grand foyer entrance with dedicated shoe & wardrobe console space</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Double-glazed acoustic UPVC sliding doors opening to dual balconies</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Direct elevator access wing (3 passenger lifts at 2.5 meters/second)</span></li>
               </ul>
 
               <div className="res-ideal-for">
@@ -183,10 +183,10 @@ export default function Residences() {
 
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
               <button className="btn btn-neon trigger-floorplan" data-config="3 BHK Grand Suite" data-image="assets/images/floorplan_3bhk_grand.jpg" data-area="1,250 – 1,626 Sq. Ft. RERA" data-tag="Tower A2 | 1st Residential Floor">
-                <i className="ri-layout-right-line"></i> View Floor Plan Modal
+                <i className="ri-layout-right-line" aria-hidden="true"></i> View Floor Plan Modal
               </button>
               <button className="btn btn-glass trigger-schedule">
-                <i className="ri-calendar-event-line"></i> Check Availability
+                <i className="ri-calendar-event-line" aria-hidden="true"></i> Check Availability
               </button>
             </div>
           </div>
@@ -228,10 +228,10 @@ export default function Residences() {
               </div>
 
               <ul className="res-highlights-list">
-                <li><i className="ri-check-double-line"></i> <span>270-Degree panoramic views of Pune skyline and Pimpri sports township</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Expansive living salon with double balcony deck & dining pavilion</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Private multipurpose studio option (home office / library / staff suite)</span></li>
-                <li><i className="ri-check-double-line"></i> <span>Highest tier smart home automation by Schneider & Legrand</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>270-Degree panoramic views of Pune skyline and Pimpri sports township</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Expansive living salon with double balcony deck & dining pavilion</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Private multipurpose studio option (home office / library / staff suite)</span></li>
+                <li><i className="ri-check-double-line" aria-hidden="true"></i> <span>Highest tier smart home automation by Schneider & Legrand</span></li>
               </ul>
 
               <div className="res-ideal-for">
@@ -241,10 +241,10 @@ export default function Residences() {
 
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
               <button className="btn btn-neon trigger-floorplan" data-config="4 BHK Penthouse" data-image="assets/images/floorplan_4bhk.jpg" data-area="1,600 – 2,600 Sq. Ft. RERA" data-tag="Tower A2 | 1st Residential Floor">
-                <i className="ri-layout-right-line"></i> View Floor Plan Modal
+                <i className="ri-layout-right-line" aria-hidden="true"></i> View Floor Plan Modal
               </button>
               <button className="btn btn-glass trigger-schedule">
-                <i className="ri-calendar-event-line"></i> Check Availability
+                <i className="ri-calendar-event-line" aria-hidden="true"></i> Check Availability
               </button>
             </div>
           </div>

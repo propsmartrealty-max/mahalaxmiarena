@@ -33,7 +33,7 @@ export default function Footer({
               <Image src="/assets/images/kohinoor-logo.svg" alt="Kohinoor Group Real Estate Developer PCMC" width={150} height={40} className="partner-img"/>
             </div>
             <div className="logo-wrapper">
-              <div className="logo-icon"><i className="ri-run-line"></i></div>
+              <div className="logo-icon"><i className="ri-run-line" aria-hidden="true"></i></div>
               <div className="logo-text">
                 <div className="logo-title">THE <span>ARENA</span></div>
                 <div className="logo-subtitle">PIMPRI&apos;S SPORTS TOWNSHIP</div>
@@ -46,7 +46,7 @@ export default function Footer({
         </div>
 
         <div className="footer-col">
-          <h5>The 5 Pillars</h5>
+          <h3>The 5 Pillars</h3>
           <div className="footer-links">
             <button className="footer-anchor-btn" onClick={() => scrollTo('operating-system')}>1. Space (80,000 Sq.Ft.)</button>
             <button className="footer-anchor-btn" onClick={() => scrollTo('operating-system')}>2. Management (Ileseum)</button>
@@ -57,7 +57,7 @@ export default function Footer({
         </div>
 
         <div className="footer-col">
-          <h5>Residences</h5>
+          <h3>Residences</h3>
           <ul className="footer-links">
             <li><Link href="/">Home</Link></li>
             <li><Link href={primarySlug}>Kohinoor The Arena</Link></li>
@@ -68,7 +68,7 @@ export default function Footer({
         </div>
 
         <div className="footer-col">
-          <h5>Pimpri Connectivity</h5>
+          <h3>Pimpri Connectivity</h3>
           <div className="footer-links">
             <button className="footer-anchor-btn" onClick={() => scrollTo('connectivity')}>Kohinoor World Towers (2 km)</button>
             <button className="footer-anchor-btn" onClick={() => scrollTo('connectivity')}>PCMC Metro Station (2.4 km)</button>
@@ -80,7 +80,7 @@ export default function Footer({
       </div>
 
       <div className="footer-seo-block" style={{ marginTop: "3rem", paddingTop: "2rem", borderTop: "1px solid rgba(255,255,255,0.1)", fontSize: "0.75rem", color: "rgba(255,255,255,0.4)" }}>
-        <h6 style={{ color: "rgba(255,255,255,0.7)", marginBottom: "1rem", letterSpacing: "1px", textTransform: "uppercase", fontSize: "0.8rem" }}>The Arena • Landmark Sports Township Across Pimpri-Chinchwad &amp; Pune</h6>
+        <h4 style={{ color: "rgba(255,255,255,0.7)", marginBottom: "1rem", letterSpacing: "1px", textTransform: "uppercase", fontSize: "0.8rem" }}>The Arena • Landmark Sports Township Across Pimpri-Chinchwad &amp; Pune</h4>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", lineHeight: "1.6" }}>
           {/* Brands & Joint Venture Entities */}
           <Link href={primarySlug} className="seo-link">Kohinoor The Arena</Link> &bull;

@@ -120,23 +120,23 @@ export default function Connectivity() {
             {activeTab === 'edu' && (
             <div className="location-list-box location-category-list" id="loc-list-edu" style={{ animation: "fadeIn 0.3s ease" }}>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-graduation-cap-line"></i> <span>Podar International School</span></div>
+                <div className="loc-name"><i className="ri-graduation-cap-line" aria-hidden="true"></i> <span>Podar International School</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">3.8 km</span><span className="loc-time">8 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-graduation-cap-line"></i> <span>St. Ursula High School</span></div>
+                <div className="loc-name"><i className="ri-graduation-cap-line" aria-hidden="true"></i> <span>St. Ursula High School</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">4.0 km</span><span className="loc-time">9 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-graduation-cap-line"></i> <span>City Pride School</span></div>
+                <div className="loc-name"><i className="ri-graduation-cap-line" aria-hidden="true"></i> <span>City Pride School</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">4.5 km</span><span className="loc-time">10 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-graduation-cap-line"></i> <span>SNBP International School</span></div>
+                <div className="loc-name"><i className="ri-graduation-cap-line" aria-hidden="true"></i> <span>SNBP International School</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">4.7 km</span><span className="loc-time">11 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-graduation-cap-line"></i> <span>D. Y. Patil International University</span></div>
+                <div className="loc-name"><i className="ri-graduation-cap-line" aria-hidden="true"></i> <span>D. Y. Patil International University</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">5.7 km</span><span className="loc-time">13 mins</span></div>
               </div>
             </div>
@@ -146,23 +146,23 @@ export default function Connectivity() {
             {activeTab === 'health' && (
             <div className="location-list-box location-category-list" id="loc-list-health" style={{ animation: "fadeIn 0.3s ease" }}>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-hospital-line"></i> <span>Aditya Birla Memorial Hospital</span></div>
+                <div className="loc-name"><i className="ri-hospital-line" aria-hidden="true"></i> <span>Aditya Birla Memorial Hospital</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">4.1 km</span><span className="loc-time">9 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-hospital-line"></i> <span>Lokmanya Hospital</span></div>
+                <div className="loc-name"><i className="ri-hospital-line" aria-hidden="true"></i> <span>Lokmanya Hospital</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">5.0 km</span><span className="loc-time">12 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-hospital-line"></i> <span>Sterling Multispecialty Hospital</span></div>
+                <div className="loc-name"><i className="ri-hospital-line" aria-hidden="true"></i> <span>Sterling Multispecialty Hospital</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">5.0 km</span><span className="loc-time">12 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-hospital-line"></i> <span>Dr. D. Y. Patil Medical Hospital</span></div>
+                <div className="loc-name"><i className="ri-hospital-line" aria-hidden="true"></i> <span>Dr. D. Y. Patil Medical Hospital</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">5.9 km</span><span className="loc-time">14 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-hospital-line"></i> <span>Ruby Hall Clinic, Hinjewadi</span></div>
+                <div className="loc-name"><i className="ri-hospital-line" aria-hidden="true"></i> <span>Ruby Hall Clinic, Hinjewadi</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">11.4 km</span><span className="loc-time">22 mins</span></div>
               </div>
             </div>
@@ -172,23 +172,23 @@ export default function Connectivity() {
             {activeTab === 'work' && (
             <div className="location-list-box location-category-list" id="loc-list-work" style={{ animation: "fadeIn 0.3s ease" }}>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-building-2-line"></i> <span>KWT (Kohinoor World Towers)</span></div>
+                <div className="loc-name"><i className="ri-building-2-line" aria-hidden="true"></i> <span>KWT (Kohinoor World Towers)</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">2.0 km</span><span className="loc-time">5 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-building-2-line"></i> <span>Chakan MIDC Industrial Corridor</span></div>
+                <div className="loc-name"><i className="ri-building-2-line" aria-hidden="true"></i> <span>Chakan MIDC Industrial Corridor</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">3.4 km</span><span className="loc-time">7 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-building-2-line"></i> <span>MIDC Pimpri-Chinchwad</span></div>
+                <div className="loc-name"><i className="ri-building-2-line" aria-hidden="true"></i> <span>MIDC Pimpri-Chinchwad</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">4.4 km</span><span className="loc-time">10 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-building-2-line"></i> <span>Bhosari Industrial Area</span></div>
+                <div className="loc-name"><i className="ri-building-2-line" aria-hidden="true"></i> <span>Bhosari Industrial Area</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">7.8 km</span><span className="loc-time">16 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-building-2-line"></i> <span>Hinjewadi IT Park</span></div>
+                <div className="loc-name"><i className="ri-building-2-line" aria-hidden="true"></i> <span>Hinjewadi IT Park</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">9.9 km</span><span className="loc-time">20 mins</span></div>
               </div>
             </div>
@@ -198,23 +198,23 @@ export default function Connectivity() {
             {activeTab === 'transit' && (
             <div className="location-list-box location-category-list" id="loc-list-transit" style={{ animation: "fadeIn 0.3s ease" }}>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-train-line"></i> <span>Pune Metro Line 1 (PCMC Station)</span></div>
+                <div className="loc-name"><i className="ri-train-line" aria-hidden="true"></i> <span>Pune Metro Line 1 (PCMC Station)</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">2.4 km</span><span className="loc-time">6 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-train-line"></i> <span>Chinchwad Railway Station</span></div>
+                <div className="loc-name"><i className="ri-train-line" aria-hidden="true"></i> <span>Chinchwad Railway Station</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">2.5 km</span><span className="loc-time">6 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-train-line"></i> <span>Pimpri Railway Station</span></div>
+                <div className="loc-name"><i className="ri-train-line" aria-hidden="true"></i> <span>Pimpri Railway Station</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">3.5 km</span><span className="loc-time">8 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-train-line"></i> <span>Pune Junction Railway Station</span></div>
+                <div className="loc-name"><i className="ri-train-line" aria-hidden="true"></i> <span>Pune Junction Railway Station</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">17.2 km</span><span className="loc-time">35 mins</span></div>
               </div>
               <div className="loc-item">
-                <div className="loc-name"><i className="ri-flight-takeoff-line"></i> <span>Pune International Airport</span></div>
+                <div className="loc-name"><i className="ri-flight-takeoff-line" aria-hidden="true"></i> <span>Pune International Airport</span></div>
                 <div className="loc-dist-time"><span className="loc-dist">20.4 km</span><span className="loc-time">40 mins</span></div>
               </div>
             </div>
@@ -222,7 +222,7 @@ export default function Connectivity() {
 
             <div style={{ marginTop: "24px" }}>
               <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="btn btn-glass" style={{ width: "100%" }}>
-                <i className="ri-direction-line"></i> Open in Google Maps
+                <i className="ri-direction-line" aria-hidden="true"></i> Open in Google Maps
               </a>
             </div>
           </div>

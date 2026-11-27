@@ -26,35 +26,35 @@ export default function Ecosystem() {
             className={`os-tab-btn ${activePillar === "space" ? "active" : ""}`}
             onClick={() => setActivePillar("space")}
           >
-            <i className="ri-layout-masonry-line"></i> <span>1. SPACE</span>{" "}
+            <i className="ri-layout-masonry-line" aria-hidden="true"></i> <span>1. SPACE</span>{" "}
             (80,000 Sq.Ft.)
           </button>
           <button
             className={`os-tab-btn ${activePillar === "management" ? "active" : ""}`}
             onClick={() => setActivePillar("management")}
           >
-            <i className="ri-shield-user-line"></i> <span>2. MANAGEMENT</span>{" "}
+            <i className="ri-shield-user-line" aria-hidden="true"></i> <span>2. MANAGEMENT</span>{" "}
             (ILESEUM)
           </button>
           <button
             className={`os-tab-btn ${activePillar === "programs" ? "active" : ""}`}
             onClick={() => setActivePillar("programs")}
           >
-            <i className="ri-calendar-event-line"></i> <span>3. PROGRAMS</span>{" "}
+            <i className="ri-calendar-event-line" aria-hidden="true"></i> <span>3. PROGRAMS</span>{" "}
             (Coaching)
           </button>
           <button
             className={`os-tab-btn ${activePillar === "partnerships" ? "active" : ""}`}
             onClick={() => setActivePillar("partnerships")}
           >
-            <i className="ri-global-line"></i> <span>4. PARTNERSHIPS</span>{" "}
+            <i className="ri-global-line" aria-hidden="true"></i> <span>4. PARTNERSHIPS</span>{" "}
             (Academies)
           </button>
           <button
             className={`os-tab-btn ${activePillar === "progression" ? "active" : ""}`}
             onClick={() => setActivePillar("progression")}
           >
-            <i className="ri-line-chart-line"></i> <span>5. PROGRESSION</span>{" "}
+            <i className="ri-line-chart-line" aria-hidden="true"></i> <span>5. PROGRESSION</span>{" "}
             (Journeys)
           </button>
         </div>
@@ -77,28 +77,28 @@ export default function Ecosystem() {
               </p>
               <div className="pillar-features-grid">
                 <div className="feature-pill">
-                  <i className="ri-football-line"></i>{" "}
+                  <i className="ri-football-line" aria-hidden="true"></i>{" "}
                   <span>FIFA-Grade Football Turf with Floodlights (10000 x 20000 mm)</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-ping-pong-line"></i>{" "}
+                  <i className="ri-ping-pong-line" aria-hidden="true"></i>{" "}
                   <span>Dual Championship Tennis Courts &amp; International Padel Court</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-trophy-line"></i>{" "}
+                  <i className="ri-trophy-line" aria-hidden="true"></i>{" "}
                   <span>1,787 Sq. Ft. High-Performance Gym &amp; Cardio Floor</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-water-flash-line"></i>{" "}
+                  <i className="ri-water-flash-line" aria-hidden="true"></i>{" "}
                   <span>Elevated Infinity Pool, Jacuzzi &amp; Wet Leisure Deck</span>
                 </div>
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
                 <button className="btn btn-neon" onClick={() => { const el = document.getElementById('masterplan'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
-                  <i className="ri-map-pin-line"></i> View All 30+ Amenities
+                  <i className="ri-map-pin-line" aria-hidden="true"></i> View All 30+ Amenities
                 </button>
                 <button className="btn btn-glass trigger-brochure">
-                  <i className="ri-file-download-line"></i> Download Brochure
+                  <i className="ri-file-download-line" aria-hidden="true"></i> Download Brochure
                 </button>
               </div>
             </div>
@@ -109,7 +109,7 @@ export default function Ecosystem() {
               <div className="pillar-media-overlay">
                 <div className="partner-badge-box">
                   <h5>
-                    <i className="ri-run-line"></i> Dedicated Sports Infrastructure
+                    <i className="ri-run-line" aria-hidden="true"></i> Dedicated Sports Infrastructure
                   </h5>
                   <p>
                     Thoughtfully planned around a simple idea: everyday life
@@ -139,25 +139,25 @@ export default function Ecosystem() {
               </p>
               <div className="pillar-features-grid">
                 <div className="feature-pill">
-                  <i className="ri-shield-star-line"></i>{" "}
+                  <i className="ri-shield-star-line" aria-hidden="true"></i>{" "}
                   <span>Professional Club Managers On-Site 365 Days</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-calendar-check-line"></i>{" "}
+                  <i className="ri-calendar-check-line" aria-hidden="true"></i>{" "}
                   <span>Automated App-Based Court &amp; Turf Booking System</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-service-line"></i>{" "}
+                  <i className="ri-service-line" aria-hidden="true"></i>{" "}
                   <span>Daily Upkeep, Hygienic Facility Maintenance &amp; Gear Care</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-first-aid-kit-line"></i>{" "}
+                  <i className="ri-first-aid-kit-line" aria-hidden="true"></i>{" "}
                   <span>Certified Sports Safety &amp; First-Aid Personnel On Duty</span>
                 </div>
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
                 <button className="btn btn-neon trigger-schedule">
-                  <i className="ri-vip-crown-line"></i> Book VIP Site Visit
+                  <i className="ri-vip-crown-line" aria-hidden="true"></i> Book VIP Site Visit
                 </button>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function Ecosystem() {
               <div className="pillar-media-overlay">
                 <div className="partner-badge-box">
                   <h5>
-                    <i className="ri-award-fill"></i> Operated by Ileseum Sports Management
+                    <i className="ri-award-fill" aria-hidden="true"></i> Operated by Ileseum Sports Management
                   </h5>
                   <p>
                     A professional partner bringing The Arena athletic vision into everyday
@@ -197,25 +197,25 @@ export default function Ecosystem() {
               </p>
               <div className="pillar-features-grid">
                 <div className="feature-pill">
-                  <i className="ri-team-line"></i>{" "}
+                  <i className="ri-team-line" aria-hidden="true"></i>{" "}
                   <span>After-School Football, Tennis &amp; Racquet Academies for Kids</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-medal-line"></i>{" "}
+                  <i className="ri-medal-line" aria-hidden="true"></i>{" "}
                   <span>Weekend Resident Leagues &amp; Inter-Tower Tournaments</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-sun-line"></i>{" "}
+                  <i className="ri-sun-line" aria-hidden="true"></i>{" "}
                   <span>Morning Yoga, Aerobics &amp; High-Performance Group Fitness</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-heart-pulse-line"></i>{" "}
+                  <i className="ri-heart-pulse-line" aria-hidden="true"></i>{" "}
                   <span>Senior Citizens Low-Impact Mobility &amp; Flexibility Batches</span>
                 </div>
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
                 <button className="btn btn-neon" onClick={() => { const el = document.getElementById('rhythms'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
-                  <i className="ri-user-heart-line"></i> Discover Your Rhythm of Life
+                  <i className="ri-user-heart-line" aria-hidden="true"></i> Discover Your Rhythm of Life
                 </button>
               </div>
             </div>
@@ -226,7 +226,7 @@ export default function Ecosystem() {
               <div className="pillar-media-overlay">
                 <div className="partner-badge-box">
                   <h5>
-                    <i className="ri-calendar-event-line"></i> Active Community Life
+                    <i className="ri-calendar-event-line" aria-hidden="true"></i> Active Community Life
                   </h5>
                   <p>
                     Multiple zones that encourage interaction, social bonding, and
@@ -256,25 +256,25 @@ export default function Ecosystem() {
               </p>
               <div className="pillar-features-grid">
                 <div className="feature-pill">
-                  <i className="ri-global-line"></i>{" "}
+                  <i className="ri-global-line" aria-hidden="true"></i>{" "}
                   <span>Curriculums Designed by National Champions</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-vip-diamond-line"></i>{" "}
+                  <i className="ri-vip-diamond-line" aria-hidden="true"></i>{" "}
                   <span>Specialized Racquet &amp; Ball Sport Academy Certifications</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-pulse-line"></i>{" "}
+                  <i className="ri-pulse-line" aria-hidden="true"></i>{" "}
                   <span>Integrated Sports Nutrition &amp; Physiotherapy Consultation</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-shirt-line"></i>{" "}
+                  <i className="ri-shirt-line" aria-hidden="true"></i>{" "}
                   <span>Exclusive Sports Brand Gear Collaborations &amp; Events</span>
                 </div>
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
                 <button className="btn btn-neon trigger-schedule">
-                  <i className="ri-calendar-check-line"></i> Request Academy Details
+                  <i className="ri-calendar-check-line" aria-hidden="true"></i> Request Academy Details
                 </button>
               </div>
             </div>
@@ -285,7 +285,7 @@ export default function Ecosystem() {
               <div className="pillar-media-overlay">
                 <div className="partner-badge-box">
                   <h5>
-                    <i className="ri-global-line"></i> Global Standards in Pimpri
+                    <i className="ri-global-line" aria-hidden="true"></i> Global Standards in Pimpri
                   </h5>
                   <p>
                     Bringing international athletic methodologies and
@@ -314,25 +314,25 @@ export default function Ecosystem() {
               </p>
               <div className="pillar-features-grid">
                 <div className="feature-pill">
-                  <i className="ri-smartphone-line"></i>{" "}
+                  <i className="ri-smartphone-line" aria-hidden="true"></i>{" "}
                   <span>Digital Fitness &amp; Milestone Tracking Resident App</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-bar-chart-box-line"></i>{" "}
+                  <i className="ri-bar-chart-box-line" aria-hidden="true"></i>{" "}
                   <span>Quarterly Pediatric Athletic Skill Reports for Kids</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-heart-add-line"></i>{" "}
+                  <i className="ri-heart-add-line" aria-hidden="true"></i>{" "}
                   <span>Metabolic, Vitality &amp; Recovery Assessments</span>
                 </div>
                 <div className="feature-pill">
-                  <i className="ri-trophy-line"></i>{" "}
+                  <i className="ri-trophy-line" aria-hidden="true"></i>{" "}
                   <span>Community Achievement &amp; Healthy Competition Leaderboards</span>
                 </div>
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
                 <button className="btn btn-neon" onClick={() => { const el = document.getElementById('calculator'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
-                  <i className="ri-calculator-line"></i> Calculate ROI &amp; Yield
+                  <i className="ri-calculator-line" aria-hidden="true"></i> Calculate ROI &amp; Yield
                 </button>
               </div>
             </div>
@@ -343,7 +343,7 @@ export default function Ecosystem() {
               <div className="pillar-media-overlay">
                 <div className="partner-badge-box">
                   <h5>
-                    <i className="ri-line-chart-line"></i> Measurable Health Outcomes
+                    <i className="ri-line-chart-line" aria-hidden="true"></i> Measurable Health Outcomes
                   </h5>
                   <p>
                     A seamless flow of living, play, and measurable personal

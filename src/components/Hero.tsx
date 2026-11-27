@@ -51,14 +51,14 @@ export default function Hero({ h1, keyword }: { h1?: string, keyword?: string })
 
         <div className="hero-buttons">
           <button className="btn btn-neon" title="View Luxury Flats in Pimpri" aria-label="Navigate to Residences section" onClick={() => { const el = document.getElementById('residences'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>
-            <i className="ri-building-4-line"></i> View Residences
+            <i className="ri-building-4-line" aria-hidden="true"></i> View Residences
           </button>
           <button 
             className="btn btn-glass trigger-schedule" 
             title="Book Mahalaxmi The Arena Site Visit" 
             aria-label="Book a Site Visit to Mahalaxmi The Arena"
           >
-            <i className="ri-calendar-event-line"></i> Book Site Visit
+            <i className="ri-calendar-event-line" aria-hidden="true"></i> Book Site Visit
           </button>
         </div>
 
@@ -66,47 +66,47 @@ export default function Hero({ h1, keyword }: { h1?: string, keyword?: string })
         <div className="stats-bar">
           <div className="stat-item">
             <div className="stat-icon neon">
-              <i className="ri-run-line"></i>
+              <i className="ri-run-line" aria-hidden="true"></i>
             </div>
             <div className="stat-content">
-              <h4>
+              <div className="stat-number">
                 <span className="stat-counter" data-count="80000">80,000</span>{" "}
                 <span>SQ. FT.</span>
-              </h4>
+              </div>
               <p>Sports Ecosystem</p>
             </div>
           </div>
           <div className="stat-item">
             <div className="stat-icon">
-              <i className="ri-building-4-line"></i>
+              <i className="ri-building-4-line" aria-hidden="true"></i>
             </div>
             <div className="stat-content">
-              <h4>
+              <div className="stat-number">
                 <span className="stat-counter" data-count="11">11</span>{" "}
                 <span>TOWERS</span>
-              </h4>
+              </div>
               <p>34-Storey Residences</p>
             </div>
           </div>
           <div className="stat-item">
             <div className="stat-icon neon">
-              <i className="ri-shield-check-line"></i>
+              <i className="ri-shield-check-line" aria-hidden="true"></i>
             </div>
             <div className="stat-content">
-              <h4>
+              <div className="stat-number">
                 2, 3 &amp; 4 <span>BHK</span>
-              </h4>
+              </div>
               <p>Luxury Residences</p>
             </div>
           </div>
           <div className="stat-item">
             <div className="stat-icon">
-              <i className="ri-trophy-line"></i>
+              <i className="ri-trophy-line" aria-hidden="true"></i>
             </div>
             <div className="stat-content">
-              <h4>
+              <div className="stat-number">
                 <span>ILESEUM</span>
-              </h4>
+              </div>
               <p>Sports Management</p>
             </div>
           </div>

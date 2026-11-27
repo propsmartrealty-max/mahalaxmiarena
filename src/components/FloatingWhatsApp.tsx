@@ -43,7 +43,7 @@ export default function FloatingWhatsApp() {
         cursor: 'pointer'
       }}
     >
-      <i className="ri-whatsapp-line" style={{ fontSize: '36px' }}></i>
+      <i className="ri-whatsapp-line" aria-hidden="true" style={{ fontSize: '36px' }}></i>
       
       {/* CSS Pulse Animation is globally defined in globals.css for .floating-whatsapp */}
       <style dangerouslySetInnerHTML={{ __html: `

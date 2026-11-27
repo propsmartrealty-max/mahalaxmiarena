@@ -71,6 +71,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     alternates: {
       canonical: cfg.canonical,
+      languages: {
+        'en-IN': cfg.canonical,
+        'en-US': cfg.canonical,
+        'en-GB': cfg.canonical,
+        'en-AE': cfg.canonical,
+        'x-default': cfg.canonical,
+      },
     },
     verification: {
       google: cfg.googleVerification,
@@ -569,12 +576,13 @@ export default async function RootLayout({
       <head>
         <meta name="google-site-verification" content={cfg.googleVerification} />
         {/* ── Resource Hints for Google Core Web Vitals (INP / LCP) ── */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        
+        {/* ── Non-blocking Icon Font Loading (Eliminates Render-Blocking CSS) ── */}
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" />
+        
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
         <link rel="icon" href="/api/favicon" type="image/svg+xml" sizes="any" />
@@ -588,18 +596,13 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {/* ── Google Compliance: hreflang + Canonical Cross-Domain Signals ── */}
-        {/* Tells Google these two domains are related, not duplicates */}
-        <link rel="alternate" hrefLang="en-IN" href="https://kohinoorthearena.in" />
-        <link rel="alternate" hrefLang="en-IN" href="https://mahalaxmithearena.in" />
-        
-        {/* ── Global NRI Targeting (USA, UK, UAE) ── */}
+        {/* ── Google Compliance: Unified Canonical & hreflang Matching ── */}
+        <link rel="canonical" href={siteUrl} />
+        <link rel="alternate" hrefLang="en-IN" href={siteUrl} />
         <link rel="alternate" hrefLang="en-US" href={siteUrl} />
         <link rel="alternate" hrefLang="en-GB" href={siteUrl} />
         <link rel="alternate" hrefLang="en-AE" href={siteUrl} />
-        
         <link rel="alternate" hrefLang="x-default" href={siteUrl} />
-        <link rel="canonical" href={siteUrl} />
 
         {/* Core Web Vitals (LCP) Hardening — preload domain-specific hero */}
         <link rel="preload" href={`${siteUrl}/assets/images/hero.jpg`} as="image" fetchPriority="high" />
@@ -608,16 +611,6 @@ export default async function RootLayout({
         {cfg.sameAs && cfg.sameAs.map((link, index) => (
           <link key={index} rel="alternate" href={link} />
         ))}
-
-        {/* Performance Hardening: Preconnect to Analytics Domains */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://connect.facebook.net" />
-        <link rel="dns-prefetch" href="https://connect.facebook.net" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://maps.googleapis.com" />
-        <link rel="dns-prefetch" href="https://maps.googleapis.com" />
         
         {/* Google Analytics 4 */}
         <Script 

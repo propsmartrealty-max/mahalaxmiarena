@@ -124,10 +124,10 @@ export default function Booking() {
               Mahalaxmi Group (25+ Years Legacy | 4.2M Sq.Ft. Delivered) in Joint Venture with Kohinoor Group and Agarwal Sukhwani Associates invites you to experience Pimpri’s landmark sports township.
             </p>
             <ul className="booking-features">
-              <li><i className="ri-checkbox-circle-fill"></i> <span>Priority site visit & master plan physical walkthrough</span></li>
-              <li><i className="ri-checkbox-circle-fill"></i> <span>Exclusive pre-launch inventory & customized payment schedule</span></li>
-              <li><i className="ri-checkbox-circle-fill"></i> <span>Complimentary Ileseum Sports Club membership guidance</span></li>
-              <li><i className="ri-checkbox-circle-fill"></i> <span>Dedicated Senior Sales Director consultation</span></li>
+              <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Priority site visit & master plan physical walkthrough</span></li>
+              <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Exclusive pre-launch inventory & customized payment schedule</span></li>
+              <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Complimentary Ileseum Sports Club membership guidance</span></li>
+              <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Dedicated Senior Sales Director consultation</span></li>
             </ul>
           </div>
 
@@ -138,19 +138,19 @@ export default function Booking() {
             <form id="vipBookingForm" onSubmit={handleSubmit}>
               <div className="form-group">
                 <label htmlFor="vip-name">Your Full Name *</label>
-                <input type="text" id="vip-name" name="fullName" required placeholder="e.g. Rahul Sharma" />
+                <input type="text" id="vip-name" name="fullName" aria-label="Your Full Name" required placeholder="e.g. Rahul Sharma" />
               </div>
               <div className="form-group">
                 <label htmlFor="vip-mobile">Mobile Number (with WhatsApp) *</label>
-                <input type="tel" id="vip-mobile" name="mobile" required placeholder="e.g. +91 98765 43210" />
+                <input type="tel" id="vip-mobile" name="mobile" aria-label="Mobile Number with WhatsApp" required placeholder="e.g. +91 98765 43210" />
               </div>
               <div className="form-group">
                 <label htmlFor="vip-email">Email Address</label>
-                <input type="email" id="vip-email" name="email" placeholder="e.g. rahul@gmail.com" />
+                <input type="email" id="vip-email" name="email" aria-label="Email Address" placeholder="e.g. rahul@gmail.com" />
               </div>
               <div className="form-group">
                 <label htmlFor="vip-config">Interested Configuration</label>
-                <select id="vip-config" name="configuration">
+                <select id="vip-config" name="configuration" aria-label="Interested Configuration">
                   <option>2 BHK Luxury Sports Residence (₹ 1.20 Cr*)</option>
                   <option>3 BHK Premium Residence (₹ 1.75 Cr*)</option>
                   <option>3 BHK Grand Corner Suite (₹ 2.05 Cr*)</option>
@@ -159,7 +159,7 @@ export default function Booking() {
                 </select>
               </div>
               <button type="submit" className="btn btn-neon" disabled={isSubmitting} style={{ width: "100%", marginTop: "12px", fontSize: "1.05rem", opacity: isSubmitting ? 0.7 : 1 }}>
-                {isSubmitting ? 'Submitting...' : <><i className="ri-send-plane-fill"></i> Request Official Details & Brochure</>}
+                {isSubmitting ? 'Submitting...' : <><i className="ri-send-plane-fill" aria-hidden="true"></i> Request Official Details & Brochure</>}
               </button>
             </form>
           </div>

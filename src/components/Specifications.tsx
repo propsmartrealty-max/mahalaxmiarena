@@ -15,8 +15,8 @@ export default function Specifications() {
           {/*  1. Structure  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-building-line"></i></div>
-              <h4>Structure & Build</h4>
+              <div className="spec-icon"><i className="ri-building-line" aria-hidden="true"></i></div>
+              <h3>Structure & Build</h3>
             </div>
             <ul className="spec-list">
               <li>Earthquake-resistant RCC frame</li>
@@ -28,8 +28,8 @@ export default function Specifications() {
           {/*  2. Flooring  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-layout-grid-line"></i></div>
-              <h4>Flooring & Tiles</h4>
+              <div className="spec-icon"><i className="ri-layout-grid-line" aria-hidden="true"></i></div>
+              <h3>Flooring & Tiles</h3>
             </div>
             <ul className="spec-list">
               <li>Large format vitrified tiles (1800 x 1200 mm) in living, dining & bedrooms</li>
@@ -41,8 +41,8 @@ export default function Specifications() {
           {/*  3. Kitchen  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-restaurant-line"></i></div>
-              <h4>Kitchen & Utility</h4>
+              <div className="spec-icon"><i className="ri-restaurant-line" aria-hidden="true"></i></div>
+              <h3>Kitchen & Utility</h3>
             </div>
             <ul className="spec-list">
               <li>15mm stone tile platform with SS under-mount sink</li>
@@ -54,8 +54,8 @@ export default function Specifications() {
           {/*  4. Doors  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-door-lock-line"></i></div>
-              <h4>Doors & Smart Access</h4>
+              <div className="spec-icon"><i className="ri-door-lock-line" aria-hidden="true"></i></div>
+              <h3>Doors & Smart Access</h3>
             </div>
             <ul className="spec-list">
               <li>Main door with high-security digital smart lock</li>
@@ -67,8 +67,8 @@ export default function Specifications() {
           {/*  5. Windows  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-window-line"></i></div>
-              <h4>Windows & Glazing</h4>
+              <div className="spec-icon"><i className="ri-window-line" aria-hidden="true"></i></div>
+              <h3>Windows & Glazing</h3>
             </div>
             <ul className="spec-list">
               <li>Three-track UPVC sliding windows with mosquito mesh</li>
@@ -80,8 +80,8 @@ export default function Specifications() {
           {/*  6. Electrification  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-flashlight-line"></i></div>
-              <h4>Electrification</h4>
+              <div className="spec-icon"><i className="ri-flashlight-line" aria-hidden="true"></i></div>
+              <h3>Electrification</h3>
             </div>
             <ul className="spec-list">
               <li>Concealed copper wiring with ISI-grade MCBs</li>
@@ -93,8 +93,8 @@ export default function Specifications() {
           {/*  7. Sanitary Fittings  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-drop-line"></i></div>
-              <h4>Sanitary & CP Fittings</h4>
+              <div className="spec-icon"><i className="ri-drop-line" aria-hidden="true"></i></div>
+              <h3>Sanitary & CP Fittings</h3>
             </div>
             <ul className="spec-list">
               <li>Premium CP & sanitary fittings throughout (Motto/Kohler)</li>
@@ -106,8 +106,8 @@ export default function Specifications() {
           {/*  8. Elevators  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-arrow-up-down-line"></i></div>
-              <h4>Elevators & Backup</h4>
+              <div className="spec-icon"><i className="ri-arrow-up-down-line" aria-hidden="true"></i></div>
+              <h3>Elevators & Backup</h3>
             </div>
             <ul className="spec-list">
               <li>3 high-speed passenger lifts per wing (2.5 meters/sec)</li>
@@ -119,8 +119,8 @@ export default function Specifications() {
           {/*  9. Safety & Fire  */}
           <div className="spec-card">
             <div className="spec-card-header">
-              <div className="spec-icon"><i className="ri-shield-check-line"></i></div>
-              <h4>Safety & Fire Fighting</h4>
+              <div className="spec-icon"><i className="ri-shield-check-line" aria-hidden="true"></i></div>
+              <h3>Safety & Fire Fighting</h3>
             </div>
             <ul className="spec-list">
               <li>Fire hydrant system with dedicated fire pump</li>

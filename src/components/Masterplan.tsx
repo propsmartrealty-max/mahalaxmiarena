@@ -54,21 +54,21 @@ export default function Masterplan() {
         {/* Live Stats Ticker */}
         <div className="mp-ticker-wrap">
           <div className="mp-ticker-track">
-            <span className="mp-tick"><i className="ri-building-4-line"></i> 11 High-Rise Towers</span>
-            <span className="mp-tick"><i className="ri-run-line"></i> 80,000 Sq. Ft. Sports OS</span>
-            <span className="mp-tick"><i className="ri-stack-line"></i> Up to 34 Floors</span>
-            <span className="mp-tick"><i className="ri-trophy-line"></i> 30+ Integrated Amenities</span>
-            <span className="mp-tick"><i className="ri-road-map-line"></i> 9M Fire Driveway Loop</span>
-            <span className="mp-tick"><i className="ri-shield-user-line"></i> ILESEUM Sports Management</span>
-            <span className="mp-tick"><i className="ri-home-4-line"></i> 2, 3 &amp; 4 BHK Residences</span>
-            <span className="mp-tick"><i className="ri-water-flash-line"></i> Elevated Infinity Pool</span>
-            <span className="mp-tick"><i className="ri-leaf-line"></i> Japanese Forest Bathing Temple</span>
-            <span className="mp-tick"><i className="ri-vip-crown-line"></i> Smart Home Automation</span>
-            <span className="mp-tick"><i className="ri-building-4-line"></i> 11 High-Rise Towers</span>
-            <span className="mp-tick"><i className="ri-run-line"></i> 80,000 Sq. Ft. Sports OS</span>
-            <span className="mp-tick"><i className="ri-stack-line"></i> Up to 34 Floors</span>
-            <span className="mp-tick"><i className="ri-trophy-line"></i> 30+ Integrated Amenities</span>
-            <span className="mp-tick"><i className="ri-road-map-line"></i> 9M Fire Driveway Loop</span>
+            <span className="mp-tick"><i className="ri-building-4-line" aria-hidden="true"></i> 11 High-Rise Towers</span>
+            <span className="mp-tick"><i className="ri-run-line" aria-hidden="true"></i> 80,000 Sq. Ft. Sports OS</span>
+            <span className="mp-tick"><i className="ri-stack-line" aria-hidden="true"></i> Up to 34 Floors</span>
+            <span className="mp-tick"><i className="ri-trophy-line" aria-hidden="true"></i> 30+ Integrated Amenities</span>
+            <span className="mp-tick"><i className="ri-road-map-line" aria-hidden="true"></i> 9M Fire Driveway Loop</span>
+            <span className="mp-tick"><i className="ri-shield-user-line" aria-hidden="true"></i> ILESEUM Sports Management</span>
+            <span className="mp-tick"><i className="ri-home-4-line" aria-hidden="true"></i> 2, 3 &amp; 4 BHK Residences</span>
+            <span className="mp-tick"><i className="ri-water-flash-line" aria-hidden="true"></i> Elevated Infinity Pool</span>
+            <span className="mp-tick"><i className="ri-leaf-line" aria-hidden="true"></i> Japanese Forest Bathing Temple</span>
+            <span className="mp-tick"><i className="ri-vip-crown-line" aria-hidden="true"></i> Smart Home Automation</span>
+            <span className="mp-tick"><i className="ri-building-4-line" aria-hidden="true"></i> 11 High-Rise Towers</span>
+            <span className="mp-tick"><i className="ri-run-line" aria-hidden="true"></i> 80,000 Sq. Ft. Sports OS</span>
+            <span className="mp-tick"><i className="ri-stack-line" aria-hidden="true"></i> Up to 34 Floors</span>
+            <span className="mp-tick"><i className="ri-trophy-line" aria-hidden="true"></i> 30+ Integrated Amenities</span>
+            <span className="mp-tick"><i className="ri-road-map-line" aria-hidden="true"></i> 9M Fire Driveway Loop</span>
           </div>
         </div>
 
@@ -78,8 +78,8 @@ export default function Masterplan() {
           {/* LEFT: Interactive SVG Site Map */}
           <div className="mp-map-col">
             <div className="mp-map-header">
-              <h4><i className="ri-map-2-line"></i> Interactive Site Plan</h4>
-              <span className="mp-map-hint"><i className="ri-cursor-line"></i> Click any zone or tower</span>
+              <h3><i className="ri-map-2-line" aria-hidden="true"></i> Interactive Site Plan</h3>
+              <span className="mp-map-hint"><i className="ri-cursor-line" aria-hidden="true"></i> Click any zone or tower</span>
             </div>
             <div className="mp-map-container">
               <svg className="mp-svg" viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg">
@@ -210,8 +210,8 @@ export default function Masterplan() {
           <div className="mp-info-panel" id="mpInfoPanel">
             {!selectedItem ? (
               <div className="mp-panel-default" id="mpPanelDefault">
-                <div className="mp-panel-icon"><i className="ri-cursor-line"></i></div>
-                <h4>Select a Zone or Tower</h4>
+                <div className="mp-panel-icon"><i className="ri-cursor-line" aria-hidden="true"></i></div>
+                <h3>Select a Zone or Tower</h3>
                 <p>Click on any highlighted zone or tower on the site plan to explore specifications and configurations.</p>
                 <div className="mp-quick-grid">
                   <div className="mp-quick-stat"><span className="mp-qs-val">11</span><span className="mp-qs-lab">Towers</span></div>
@@ -220,12 +220,12 @@ export default function Masterplan() {
                   <div className="mp-quick-stat"><span className="mp-qs-val">30+</span><span className="mp-qs-lab">Amenities</span></div>
                 </div>
                 <button className="btn btn-neon trigger-schedule" style={{ width: "100%", marginTop: "20px", justifyContent: "center" }}>
-                  <i className="ri-vip-crown-line"></i> Book a Site Visit
+                  <i className="ri-vip-crown-line" aria-hidden="true"></i> Book a Site Visit
                 </button>
               </div>
             ) : (
               <div className="mp-panel-detail" id="mpPanelDetail" style={{ display: "flex" }}>
-                <button className="mp-panel-back" onClick={handleBack}><i className="ri-arrow-left-line"></i> Back</button>
+                <button className="mp-panel-back" onClick={handleBack}><i className="ri-arrow-left-line" aria-hidden="true"></i> Back</button>
                 <div className="mp-detail-badge" style={{ background: selectedItem.badgeColor + '22', color: selectedItem.badgeColor, border: `1px solid ${selectedItem.badgeColor}55` }}>
                   {selectedItem.badge}
                 </div>
@@ -245,7 +245,7 @@ export default function Masterplan() {
                   ))}
                 </ul>
                 <button className="btn btn-neon trigger-schedule" style={{ width: "100%", marginTop: "20px", justifyContent: "center" }}>
-                  <i className="ri-calendar-event-line"></i> Enquire Now
+                  <i className="ri-calendar-event-line" aria-hidden="true"></i> Enquire Now
                 </button>
               </div>
             )}
@@ -254,12 +254,12 @@ export default function Masterplan() {
 
         {/* Stats Bar */}
         <div className="mp-stats-bar">
-          <div className="mp-stat-pill"><i className="ri-building-4-line"></i><div><span className="mp-stat-num">11</span><span>Towers</span></div></div>
-          <div className="mp-stat-pill"><i className="ri-stack-line"></i><div><span className="mp-stat-num">34</span><span>Max Floors</span></div></div>
-          <div className="mp-stat-pill"><i className="ri-run-line"></i><div><span>80,000</span><span>Sq. Ft. Sports</span></div></div>
-          <div className="mp-stat-pill"><i className="ri-trophy-line"></i><div><span className="mp-stat-num">30+</span><span>Amenities</span></div></div>
-          <div className="mp-stat-pill"><i className="ri-map-pin-2-line"></i><div><span>2.4 km</span><span>To Metro</span></div></div>
-          <div className="mp-stat-pill"><i className="ri-shield-user-line"></i><div><span>ILESEUM</span><span>Sports Ops</span></div></div>
+          <div className="mp-stat-pill"><i className="ri-building-4-line" aria-hidden="true"></i><div><span className="mp-stat-num">11</span><span>Towers</span></div></div>
+          <div className="mp-stat-pill"><i className="ri-stack-line" aria-hidden="true"></i><div><span className="mp-stat-num">34</span><span>Max Floors</span></div></div>
+          <div className="mp-stat-pill"><i className="ri-run-line" aria-hidden="true"></i><div><span>80,000</span><span>Sq. Ft. Sports</span></div></div>
+          <div className="mp-stat-pill"><i className="ri-trophy-line" aria-hidden="true"></i><div><span className="mp-stat-num">30+</span><span>Amenities</span></div></div>
+          <div className="mp-stat-pill"><i className="ri-map-pin-2-line" aria-hidden="true"></i><div><span>2.4 km</span><span>To Metro</span></div></div>
+          <div className="mp-stat-pill"><i className="ri-shield-user-line" aria-hidden="true"></i><div><span>ILESEUM</span><span>Sports Ops</span></div></div>
         </div>
 
         {/* Amenities */}
@@ -267,69 +267,69 @@ export default function Masterplan() {
           <div className="mp-amenities-header">
             <h3>30+ World-Class <span className="highlight-neon">Amenities</span></h3>
             <div className="masterplan-controls">
-              <button className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`} onClick={() => setActiveFilter('all')}><i className="ri-apps-line"></i> All</button>
-              <button className={`filter-btn ${activeFilter === 'sports' ? 'active' : ''}`} onClick={() => setActiveFilter('sports')}><i className="ri-football-line"></i> Outdoor</button>
-              <button className={`filter-btn ${activeFilter === 'indoor' ? 'active' : ''}`} onClick={() => setActiveFilter('indoor')}><i className="ri-trophy-line"></i> Indoor</button>
-              <button className={`filter-btn ${activeFilter === 'wellness' ? 'active' : ''}`} onClick={() => setActiveFilter('wellness')}><i className="ri-water-flash-line"></i> Wellness</button>
-              <button className={`filter-btn ${activeFilter === 'spiritual' ? 'active' : ''}`} onClick={() => setActiveFilter('spiritual')}><i className="ri-leaf-line"></i> Sanctuary</button>
+              <button className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`} onClick={() => setActiveFilter('all')}><i className="ri-apps-line" aria-hidden="true"></i> All</button>
+              <button className={`filter-btn ${activeFilter === 'sports' ? 'active' : ''}`} onClick={() => setActiveFilter('sports')}><i className="ri-football-line" aria-hidden="true"></i> Outdoor</button>
+              <button className={`filter-btn ${activeFilter === 'indoor' ? 'active' : ''}`} onClick={() => setActiveFilter('indoor')}><i className="ri-trophy-line" aria-hidden="true"></i> Indoor</button>
+              <button className={`filter-btn ${activeFilter === 'wellness' ? 'active' : ''}`} onClick={() => setActiveFilter('wellness')}><i className="ri-water-flash-line" aria-hidden="true"></i> Wellness</button>
+              <button className={`filter-btn ${activeFilter === 'spiritual' ? 'active' : ''}`} onClick={() => setActiveFilter('spiritual')}><i className="ri-leaf-line" aria-hidden="true"></i> Sanctuary</button>
             </div>
           </div>
           <div className="amenities-grid">
             { (activeFilter === 'all' || activeFilter === 'sports') && <div className="amenity-category-card" data-category="sports">
               <div className="cat-header">
-                <div className="cat-icon"><i className="ri-football-line"></i></div>
+                <div className="cat-icon"><i className="ri-football-line" aria-hidden="true"></i></div>
                 <div><h4>Outdoor Sports &amp; Courts</h4><p>Floodlit Professional Arenas</p></div>
                 <span className="cat-count">6</span>
               </div>
               <ul className="cat-items">
-                <li><i className="ri-checkbox-circle-line"></i><span>FIFA-Grade Football Turf (10,000 × 20,000 mm)</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Dual Championship Tennis Courts</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>International Padel Court with Glass Walls</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Pickleball Court with Cafe &amp; Restrooms</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Open-Air Multi-Sport &amp; Basketball Courts</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Jogging &amp; Sprint Track along 9M Driveway</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>FIFA-Grade Football Turf (10,000 × 20,000 mm)</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Dual Championship Tennis Courts</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>International Padel Court with Glass Walls</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Pickleball Court with Cafe &amp; Restrooms</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Open-Air Multi-Sport &amp; Basketball Courts</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Jogging &amp; Sprint Track along 9M Driveway</span></li>
               </ul></div> }
             { (activeFilter === 'all' || activeFilter === 'indoor') && <div className="amenity-category-card" data-category="indoor">
               <div className="cat-header">
-                <div className="cat-icon"><i className="ri-trophy-line"></i></div>
+                <div className="cat-icon"><i className="ri-trophy-line" aria-hidden="true"></i></div>
                 <div><h4>Club ILESEUM Indoor</h4><p>Climate-Controlled Sports Hub</p></div>
                 <span className="cat-count">8</span>
               </div>
               <ul className="cat-items">
-                <li><i className="ri-checkbox-circle-line"></i><span>1,787 Sq. Ft. Expansive Gym &amp; Cardio Floor</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Indoor Racquet Courts (Badminton / Squash)</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>1,280 Sq. Ft. Indoor Games Lounge</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>592 Sq. Ft. Acoustic Mini Theatre</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>807 Sq. Ft. Co-Working &amp; Wi-Fi Lounge</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>935 Sq. Ft. Creche &amp; Early Learning Centre</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>1,787 Sq. Ft. Expansive Gym &amp; Cardio Floor</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Indoor Racquet Courts (Badminton / Squash)</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>1,280 Sq. Ft. Indoor Games Lounge</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>592 Sq. Ft. Acoustic Mini Theatre</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>807 Sq. Ft. Co-Working &amp; Wi-Fi Lounge</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>935 Sq. Ft. Creche &amp; Early Learning Centre</span></li>
               </ul></div> }
             { (activeFilter === 'all' || activeFilter === 'wellness') && <div className="amenity-category-card" data-category="wellness">
               <div className="cat-header">
-                <div className="cat-icon"><i className="ri-water-flash-line"></i></div>
+                <div className="cat-icon"><i className="ri-water-flash-line" aria-hidden="true"></i></div>
                 <div><h4>Pauses of Indulgence</h4><p>Between Motion Lies Luxury</p></div>
                 <span className="cat-count">7</span>
               </div>
               <ul className="cat-items">
-                <li><i className="ri-checkbox-circle-line"></i><span>Elevated Infinity Swimming Pool with Deck</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Dedicated Safe Kids Pool &amp; Splash Zone</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Heated Jacuzzi &amp; Wet Leisure Sunken Deck</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Steam, Sauna &amp; Athletic Recovery Zones</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Premium Sports Bar &amp; Architectural Cafe</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Two Luxury Designer Guest Suites</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Elevated Infinity Swimming Pool with Deck</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Dedicated Safe Kids Pool &amp; Splash Zone</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Heated Jacuzzi &amp; Wet Leisure Sunken Deck</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Steam, Sauna &amp; Athletic Recovery Zones</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Premium Sports Bar &amp; Architectural Cafe</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Two Luxury Designer Guest Suites</span></li>
               </ul></div> }
             { (activeFilter === 'all' || activeFilter === 'spiritual') && <div className="amenity-category-card" data-category="spiritual">
               <div className="cat-header">
-                <div className="cat-icon"><i className="ri-leaf-line"></i></div>
+                <div className="cat-icon"><i className="ri-leaf-line" aria-hidden="true"></i></div>
                 <div><h4>Spiritual &amp; Nature</h4><p>Zen Sanctuaries &amp; Temples</p></div>
                 <span className="cat-count">6</span>
               </div>
               <ul className="cat-items">
-                <li><i className="ri-checkbox-circle-line"></i><span>Shirin Yoku — Japanese Forest Bathing Temple</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Sacred Jain Temple with Serene Courtyard</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Ganesh Temple &amp; Meditation Grove</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Butterfly Garden, Mist Garden &amp; Hammock Deck</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Natural Water Retention Pond &amp; Tree Grove</span></li>
-                <li><i className="ri-checkbox-circle-line"></i><span>Amphitheatre, Tree House &amp; Lawn</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Shirin Yoku — Japanese Forest Bathing Temple</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Sacred Jain Temple with Serene Courtyard</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Ganesh Temple &amp; Meditation Grove</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Butterfly Garden, Mist Garden &amp; Hammock Deck</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Natural Water Retention Pond &amp; Tree Grove</span></li>
+                <li><i className="ri-checkbox-circle-line" aria-hidden="true"></i><span>Amphitheatre, Tree House &amp; Lawn</span></li>
               </ul></div> }
           </div>
         </div>

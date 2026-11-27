@@ -118,16 +118,20 @@ export default function Modals() {
 
         <form onSubmit={handleFormSubmit} className="modal-form">
           {/* Honeypot field (hidden from human users, visible to bots) */}
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" style={{ display: 'none', position: 'absolute', left: '-9999px' }} />
+          <label htmlFor="modal-website" className="sr-only">Website</label>
+          <input type="text" id="modal-website" name="website" aria-label="Website" tabIndex={-1} autoComplete="off" style={{ display: 'none', position: 'absolute', left: '-9999px' }} />
 
           <div className="form-group">
-            <input type="text" name="name" placeholder="Full Name *" required className="form-input" />
+            <label htmlFor="modal-name" className="sr-only">Full Name</label>
+            <input type="text" id="modal-name" name="name" aria-label="Full Name" placeholder="Full Name *" required className="form-input" />
           </div>
           <div className="form-group">
-            <input type="tel" name="phone" placeholder="Phone Number *" required pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number" className="form-input" />
+            <label htmlFor="modal-phone" className="sr-only">Phone Number</label>
+            <input type="tel" id="modal-phone" name="phone" aria-label="Phone Number" placeholder="Phone Number *" required pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number" className="form-input" />
           </div>
           <div className="form-group">
-            <select name="configuration" className="form-input" required defaultValue="" style={{ appearance: 'none', background: 'var(--bg-dark) url("data:image/svg+xml;utf8,<svg fill=%27white%27 height=%2724%27 viewBox=%270 0 24 24%27 width=%2724%27 xmlns=%27http://www.w3.org/2000/svg%27><path d=%27M7 10l5 5 5-5z%27/><path d=%27M0 0h24v24H0z%27 fill=%27none%27/></svg>") no-repeat right 10px center' }}>
+            <label htmlFor="modal-config" className="sr-only">Select Configuration</label>
+            <select id="modal-config" name="configuration" aria-label="Select Configuration" className="form-input" required defaultValue="" style={{ appearance: 'none', background: 'var(--bg-dark) url("data:image/svg+xml;utf8,<svg fill=%27white%27 height=%2724%27 viewBox=%270 0 24 24%27 width=%2724%27 xmlns=%27http://www.w3.org/2000/svg%27><path d=%27M7 10l5 5 5-5z%27/><path d=%27M0 0h24v24H0z%27 fill=%27none%27/></svg>") no-repeat right 10px center' }}>
               <option value="" disabled>Select Configuration *</option>
               <option value="2 BHK">2 BHK Premium Residence</option>
               <option value="3 BHK">3 BHK Luxury Residence</option>
@@ -135,10 +139,11 @@ export default function Modals() {
             </select>
           </div>
           <div className="form-group">
-            <input type="email" name="email" placeholder="Email Address (Optional)" className="form-input" />
+            <label htmlFor="modal-email" className="sr-only">Email Address</label>
+            <input type="email" id="modal-email" name="email" aria-label="Email Address (Optional)" placeholder="Email Address (Optional)" className="form-input" />
           </div>
 
-          <button type="submit" className="btn btn-primary btn-block" style={{ width: '100%', marginTop: '10px' }}>
+          <button type="submit" className="btn btn-primary btn-block" aria-label="Submit Request" style={{ width: '100%', marginTop: '10px' }}>
             Submit Request
           </button>
         </form>
@@ -219,7 +224,8 @@ export default function Modals() {
               style={{ position: 'absolute', top: '12px', right: '12px', background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', fontSize: '1.4rem', cursor: 'pointer', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               aria-label="Close modal dialog"
             >
-              <i className="ri-close-line"></i>
+              <i className="ri-close-line" aria-hidden="true"></i>
+              <span className="sr-only">Close modal</span>
             </button>
             {modalContent}
           </div>
@@ -246,9 +252,11 @@ export default function Modals() {
       >
         <button 
           onClick={() => setShortlistDrawerOpen(false)}
+          aria-label="Close My Shortlist drawer"
           style={{ position: 'absolute', top: '20px', left: '20px', background: 'transparent', border: 'none', color: '#fff', fontSize: '1.5rem', cursor: 'pointer' }}
         >
-          <i className="ri-arrow-right-line"></i>
+          <i className="ri-arrow-right-line" aria-hidden="true"></i>
+          <span className="sr-only">Close Shortlist</span>
         </button>
         
         <h2 style={{ textAlign: 'center', marginBottom: '2rem', marginTop: '1rem', fontSize: '1.5rem' }}>My Shortlist</h2>
@@ -260,7 +268,7 @@ export default function Modals() {
             shortlist.map(id => (
               <div key={id} className="glass-card" style={{ padding: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontWeight: 'bold' }}>{id.toUpperCase()} Residence</span>
-                <i className="ri-heart-fill" style={{ color: 'var(--neon-lime)' }}></i>
+                <i className="ri-heart-fill" aria-hidden="true" style={{ color: 'var(--neon-lime)' }}></i>
               </div>
             ))
           )}

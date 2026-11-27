@@ -26,23 +26,23 @@ export default function Philosophy() {
               </h3>
               <ul className="philosophy-list">
                 <li>
-                  <i className="ri-close-circle-fill"></i>{" "}
+                  <i className="ri-close-circle-fill" aria-hidden="true"></i>{" "}
                   <span>Pune is driven by effort, ambition, and constant responsibility.</span>
                 </li>
                 <li>
-                  <i className="ri-close-circle-fill"></i>{" "}
+                  <i className="ri-close-circle-fill" aria-hidden="true"></i>{" "}
                   <span>Long work hours and daily commutes shape the pace of life.</span>
                 </li>
                 <li>
-                  <i className="ri-close-circle-fill"></i>{" "}
+                  <i className="ri-close-circle-fill" aria-hidden="true"></i>{" "}
                   <span>Evenings extend and personal family time feels limited.</span>
                 </li>
                 <li>
-                  <i className="ri-close-circle-fill"></i>{" "}
+                  <i className="ri-close-circle-fill" aria-hidden="true"></i>{" "}
                   <span>Play becomes occasional and physical energy feels distant.</span>
                 </li>
                 <li>
-                  <i className="ri-close-circle-fill"></i>{" "}
+                  <i className="ri-close-circle-fill" aria-hidden="true"></i>{" "}
                   <span>Health, recreation, and movement shift to &quot;later&quot; in the routine.</span>
                 </li>
               </ul>
@@ -57,7 +57,7 @@ export default function Philosophy() {
                 color: "#CBD5E1",
               }}
             >
-              <i className="ri-smartphone-line" style={{ color: "#F87171" }}></i>{" "}
+              <i className="ri-smartphone-line" aria-hidden="true" style={{ color: "#F87171" }}></i>{" "}
               <em>&quot;Work expands into evenings. Screens steal time. This is the new stillness.&quot;</em>
             </div>
           </div>
@@ -71,23 +71,23 @@ export default function Philosophy() {
               </h3>
               <ul className="philosophy-list">
                 <li>
-                  <i className="ri-checkbox-circle-fill"></i>{" "}
+                  <i className="ri-checkbox-circle-fill" aria-hidden="true"></i>{" "}
                   <span>An 80,000 sq. ft. ecosystem designed for daily consistency and ease.</span>
                 </li>
                 <li>
-                  <i className="ri-checkbox-circle-fill"></i>{" "}
+                  <i className="ri-checkbox-circle-fill" aria-hidden="true"></i>{" "}
                   <span>Access to FIFA football turf, tennis, padel &amp; pools right at your doorstep.</span>
                 </li>
                 <li>
-                  <i className="ri-checkbox-circle-fill"></i>{" "}
+                  <i className="ri-checkbox-circle-fill" aria-hidden="true"></i>{" "}
                   <span>A professionally run sports club operated by ILESEUM Sports Management.</span>
                 </li>
                 <li>
-                  <i className="ri-checkbox-circle-fill"></i>{" "}
+                  <i className="ri-checkbox-circle-fill" aria-hidden="true"></i>{" "}
                   <span>Structured coaching environments that bring routine to family fitness.</span>
                 </li>
                 <li>
-                  <i className="ri-checkbox-circle-fill"></i>{" "}
+                  <i className="ri-checkbox-circle-fill" aria-hidden="true"></i>{" "}
                   <span>Daily access that removes the need to plan, commute, or schedule for fitness.</span>
                 </li>
               </ul>

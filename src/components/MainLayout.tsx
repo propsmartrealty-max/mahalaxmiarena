@@ -29,8 +29,9 @@ export default async function MainLayout({ h1, keyword, children }: { h1?: strin
 
   return (
     <>
+      <a href="#main-content" className="sr-only focus:not-sr-only" style={{ position: 'absolute', top: '10px', left: '10px', zIndex: 100000, background: 'var(--neon-lime)', color: '#000', padding: '10px 20px', fontWeight: 'bold', borderRadius: '4px' }}>Skip to main content</a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero h1={h1} keyword={keyword} />
         <PromoVideo />
         <Philosophy />
@@ -51,11 +52,11 @@ export default async function MainLayout({ h1, keyword, children }: { h1?: strin
 
       {/* Mobile Sticky Conversion Bar */}
       <div className="mobile-sticky-bar">
-        <a href={`https://wa.me/${cfg.contactPhone.replace(/\D/g, '')}?text=Hi,%20I%20am%20interested%20in%20${encodeURIComponent(cfg.arenaName)}%20Pimpri.`} target="_blank" rel="noopener noreferrer" className="mobile-btn whatsapp-btn">
-          <i className="ri-whatsapp-line"></i> WhatsApp
+        <a href={`https://wa.me/${cfg.contactPhone.replace(/\D/g, '')}?text=Hi,%20I%20am%20interested%20in%20${encodeURIComponent(cfg.arenaName)}%20Pimpri.`} target="_blank" rel="noopener noreferrer" className="mobile-btn whatsapp-btn" aria-label="Contact our sales advisor on WhatsApp">
+          <i className="ri-whatsapp-line" aria-hidden="true"></i> WhatsApp
         </a>
-        <a href="#booking" className="mobile-btn book-btn trigger-schedule">
-          <i className="ri-calendar-check-line"></i> Book Visit
+        <a href="#booking" className="mobile-btn book-btn trigger-schedule" aria-label="Book an official VIP site visit">
+          <i className="ri-calendar-check-line" aria-hidden="true"></i> Book Visit
         </a>
       </div>
 

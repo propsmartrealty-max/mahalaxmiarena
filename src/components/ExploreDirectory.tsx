@@ -39,7 +39,10 @@ export default function ExploreDirectory({ microMarkets, intents }: ExploreDirec
       {/* ── Search & Filter Controls ── */}
       <div style={{ maxWidth: '650px', margin: '0 auto 2.5rem auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <div style={{ position: 'relative', width: '100%' }}>
+          <label htmlFor="explore-search" className="sr-only">Search by location or configuration</label>
           <input
+            id="explore-search"
+            aria-label="Search by location or configuration"
             type="text"
             placeholder="Search by location (e.g. Wakad, PCMC Metro, Hinjewadi)..."
             value={search}
@@ -56,8 +59,7 @@ export default function ExploreDirectory({ microMarkets, intents }: ExploreDirec
               transition: 'border-color 0.2s',
             }}
           />
-          <i
-            className="ri-search-line"
+          <i className="ri-search-line" aria-hidden="true"
             style={{
               position: 'absolute',
               left: '1.25rem',
@@ -83,7 +85,7 @@ export default function ExploreDirectory({ microMarkets, intents }: ExploreDirec
               }}
               aria-label="Clear search"
             >
-              <i className="ri-close-circle-line" />
+              <i className="ri-close-circle-line" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -131,7 +133,7 @@ export default function ExploreDirectory({ microMarkets, intents }: ExploreDirec
           return (
             <div key={loc} className="glass-card" style={{ padding: '1.5rem', transition: 'transform 0.2s ease, border-color 0.2s ease' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <i className="ri-map-pin-2-fill" style={{ color: 'var(--neon-lime)', fontSize: '1rem' }}></i>
+                <i className="ri-map-pin-2-fill" aria-hidden="true" style={{ color: 'var(--neon-lime)', fontSize: '1rem' }}></i>
                 <h3 style={{ fontSize: '1.15rem', color: '#fff', margin: 0 }}>{locDisplay}</h3>
               </div>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>

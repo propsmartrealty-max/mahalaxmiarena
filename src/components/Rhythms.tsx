@@ -20,7 +20,7 @@ export default function Rhythms() {
               <div className="rhythm-card-img-gradient"></div>
             </div>
             <div>
-              <div className="rhythm-icon"><i className="ri-briefcase-4-line"></i></div>
+              <div className="rhythm-icon"><i className="ri-briefcase-4-line" aria-hidden="true"></i></div>
               <h3>THE WORKING ACHIEVER</h3>
               <div className="tagline">Where movement fits in naturally, bringing energy back into every day.</div>
               <p className="desc">
@@ -45,7 +45,7 @@ export default function Rhythms() {
               <div className="rhythm-card-img-gradient"></div>
             </div>
             <div>
-              <div className="rhythm-icon"><i className="ri-parent-line"></i></div>
+              <div className="rhythm-icon"><i className="ri-parent-line" aria-hidden="true"></i></div>
               <h3>THE AMBITIOUS PARENT</h3>
               <div className="tagline">Where learning, play, and development come together every day.</div>
               <p className="desc">
@@ -70,7 +70,7 @@ export default function Rhythms() {
               <div className="rhythm-card-img-gradient"></div>
             </div>
             <div>
-              <div className="rhythm-icon"><i className="ri-heart-pulse-line"></i></div>
+              <div className="rhythm-icon"><i className="ri-heart-pulse-line" aria-hidden="true"></i></div>
               <h3>THE COMEBACK HUMAN</h3>
               <div className="tagline">Where energy builds steadily, one day at a time.</div>
               <p className="desc">
@@ -95,7 +95,7 @@ export default function Rhythms() {
               <div className="rhythm-card-img-gradient"></div>
             </div>
             <div>
-              <div className="rhythm-icon"><i className="ri-group-line"></i></div>
+              <div className="rhythm-icon"><i className="ri-group-line" aria-hidden="true"></i></div>
               <h3>THE COMMUNITY SEEKER</h3>
               <div className="tagline">Where everyday moments bring people together, naturally.</div>
               <p className="desc">

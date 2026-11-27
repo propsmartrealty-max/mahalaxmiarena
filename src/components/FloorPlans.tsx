@@ -139,7 +139,7 @@ export default function FloorPlans() {
               
               <ul className="fp-features">
                 {activePlan.features.map((feature, idx) => (
-                  <li key={idx}><i className="ri-check-line"></i> {feature}</li>
+                  <li key={idx}><i className="ri-check-line" aria-hidden="true"></i> {feature}</li>
                 ))}
               </ul>
 

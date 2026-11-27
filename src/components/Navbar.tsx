@@ -56,7 +56,7 @@ export default function Navbar() {
             </div>
             <div className="logo-wrapper">
               <div className="logo-icon">
-                <i className="ri-run-line"></i>
+                <i className="ri-run-line" aria-hidden="true"></i>
               </div>
               <div className="logo-text">
                 <div className="logo-title">
@@ -101,7 +101,10 @@ export default function Navbar() {
 
           <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
             {/* NRI Currency Toggle */}
+            <label htmlFor="currency-select" className="sr-only">Select Currency</label>
             <select 
+              id="currency-select"
+              aria-label="Select Currency for property prices"
               value={currency} 
               onChange={(e) => setCurrency(e.target.value as Currency)}
               style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)', padding: '8px 12px', borderRadius: '4px', cursor: 'pointer', outline: 'none' }}
@@ -117,7 +120,7 @@ export default function Navbar() {
               style={{ background: 'transparent', border: 'none', color: '#fff', fontSize: '1.2rem', cursor: 'pointer', position: 'relative' }}
               aria-label="View Shortlist"
             >
-              <i className="ri-heart-3-line"></i>
+              <i className="ri-heart-3-line" aria-hidden="true"></i>
               {shortlist.length > 0 && (
                 <span style={{ position: 'absolute', top: '-8px', right: '-8px', background: 'var(--neon-lime)', color: '#000', fontSize: '0.6rem', fontWeight: 'bold', width: '16px', height: '16px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {shortlist.length}
@@ -130,7 +133,7 @@ export default function Navbar() {
               title="Schedule a VIP Site Visit in Pimpri" 
               aria-label="Book a VIP Site Visit to Mahalaxmi The Arena"
             >
-              <i className="ri-vip-crown-line"></i> <span>VIP Site Visit</span>
+              <i className="ri-vip-crown-line" aria-hidden="true"></i> <span>VIP Site Visit</span>
             </button>
             <button
               className="mobile-toggle"
@@ -138,7 +141,7 @@ export default function Navbar() {
               aria-label="Toggle Navigation"
               onClick={toggleDrawer}
             >
-              <i className="ri-menu-3-line"></i>
+              <i className="ri-menu-3-line" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -161,55 +164,55 @@ export default function Navbar() {
           aria-label="Close Navigation"
           onClick={closeDrawer}
         >
-          <i className="ri-close-line"></i>
+          <i className="ri-close-line" aria-hidden="true"></i>
         </button>
         <div className="drawer-brand">
           <div className="drawer-brand-icon">
-            <i className="ri-run-line"></i>
+            <i className="ri-run-line" aria-hidden="true"></i>
           </div>
           <div className="drawer-brand-name">
             {typeof window !== 'undefined' && window.location.hostname.includes('kohinoor') ? 'KOHINOOR' : 'MAHALAXMI'} <span>THE ARENA</span>
           </div>
         </div>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('philosophy')}>
-          <i className="ri-lightbulb-flash-line"></i> Philosophy
+          <i className="ri-lightbulb-flash-line" aria-hidden="true"></i> Philosophy
         </button>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('operating-system')}>
-          <i className="ri-run-line"></i> 80k Sq.Ft. OS
+          <i className="ri-run-line" aria-hidden="true"></i> 80k Sq.Ft. OS
         </button>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('masterplan')}>
-          <i className="ri-building-4-line"></i> 11 Towers &amp; Map
+          <i className="ri-building-4-line" aria-hidden="true"></i> 11 Towers &amp; Map
         </button>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('gallery')}>
-          <i className="ri-image-2-line"></i> Sanctuaries
+          <i className="ri-image-2-line" aria-hidden="true"></i> Sanctuaries
         </button>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('residences')}>
-          <i className="ri-home-4-line"></i> Residences
+          <i className="ri-home-4-line" aria-hidden="true"></i> Residences
         </button>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('rhythms')}>
-          <i className="ri-user-heart-line"></i> 4 Rhythms
+          <i className="ri-user-heart-line" aria-hidden="true"></i> 4 Rhythms
         </button>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('connectivity')}>
-          <i className="ri-map-pin-line"></i> Pimpri Map
+          <i className="ri-map-pin-line" aria-hidden="true"></i> Pimpri Map
         </button>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('specifications')}>
-          <i className="ri-list-check-2"></i> Specs
+          <i className="ri-list-check-2" aria-hidden="true"></i> Specs
         </button>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('calculator')}>
-          <i className="ri-calculator-line"></i> ROI Calc
+          <i className="ri-calculator-line" aria-hidden="true"></i> ROI Calc
         </button>
         <div className="drawer-footer">
           <button
             className="btn btn-neon trigger-schedule"
             style={{ width: "100%", justifyContent: "center" }}
           >
-            <i className="ri-vip-crown-line"></i> VIP Site Visit
+            <i className="ri-vip-crown-line" aria-hidden="true"></i> VIP Site Visit
           </button>
           <button
             className="btn btn-glass trigger-brochure"
             style={{ width: "100%", justifyContent: "center" }}
           >
-            <i className="ri-download-cloud-2-line"></i> Download Brochure
+            <i className="ri-download-cloud-2-line" aria-hidden="true"></i> Download Brochure
           </button>
         </div>
       </nav>

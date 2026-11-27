@@ -11,7 +11,7 @@ export default function GoogleMapEmbed() {
     <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)', marginTop: '2rem' }}>
       <div style={{ display: 'flex', gap: '1rem', padding: '1rem 1.5rem', background: 'rgba(255,255,255,0.05)', alignItems: 'center', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--neon-lime)', fontWeight: 600, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-          <i className="ri-map-pin-2-fill"></i>
+          <i className="ri-map-pin-2-fill" aria-hidden="true"></i>
           The Arena, Sports Township, Pimpri, Pune — 411018
         </div>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
@@ -23,7 +23,7 @@ export default function GoogleMapEmbed() {
             style={{ fontSize: '0.75rem', padding: '0.4rem 1rem' }}
             aria-label="Get directions to The Arena on Google Maps"
           >
-            <i className="ri-navigation-fill"></i> Get Directions
+            <i className="ri-navigation-fill" aria-hidden="true"></i> Get Directions
           </a>
           <a
             href={mapsUrl}
@@ -33,7 +33,7 @@ export default function GoogleMapEmbed() {
             style={{ fontSize: '0.75rem', padding: '0.4rem 1rem' }}
             aria-label="View The Arena on Google Maps"
           >
-            <i className="ri-map-2-line"></i> View on Maps
+            <i className="ri-map-2-line" aria-hidden="true"></i> View on Maps
           </a>
         </div>
       </div>

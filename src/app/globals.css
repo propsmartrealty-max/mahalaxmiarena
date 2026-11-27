@@ -756,7 +756,8 @@ button.drawer-nav-link,
   color: var(--neon-lime);
 }
 
-.stat-content h4 {
+.stat-content h4,
+.stat-content .stat-number {
   font-size: 1.8rem;
   font-weight: 900;
   color: var(--text-white);
@@ -766,7 +767,8 @@ button.drawer-nav-link,
   gap: 4px;
 }
 
-.stat-content h4 span {
+.stat-content h4 span,
+.stat-content .stat-number span {
   font-size: 0.95rem;
   color: var(--neon-lime);
   font-weight: 800;
@@ -2007,7 +2009,8 @@ button.drawer-nav-link,
   font-size: 1.4rem;
 }
 
-.spec-card h4 {
+.spec-card h4,
+.spec-card h3 {
   font-size: 1.2rem;
 }
 
@@ -2539,7 +2542,8 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 4px;
 }
 
-.gallery-caption h4 {
+.gallery-caption h4,
+.gallery-caption h3 {
   font-size: 1.05rem;
   color: #fff;
   margin: 0;
@@ -3518,3 +3522,16 @@ textarea:focus {
   }
 }
 
+
+/* ── Accessible Screen-Reader-Only Utility for 100% Lighthouse Accessibility ── */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
