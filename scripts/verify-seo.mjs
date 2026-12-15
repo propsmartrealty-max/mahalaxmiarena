@@ -94,6 +94,7 @@ assert(fs.existsSync('src/app/llms-full.txt/route.ts'), 'LLMs Full knowledge bas
 assert(fs.existsSync('src/app/rss.xml/route.ts'), 'RSS 2.0 feed route exists');
 assert(fs.existsSync('src/app/feed.xml/route.ts'), 'Atom 1.0 feed route exists');
 assert(fs.existsSync('src/app/feed.json/route.ts'), 'JSON Feed 1.1 route exists');
+assert(fs.existsSync('src/app/robots.txt/route.ts') && fs.readFileSync('src/app/robots.txt/route.ts', 'utf8').includes('Content-Signal:'), 'robots.txt route exists with Content-Signal directives');
 assert(fs.existsSync('public/_headers'), 'Cloudflare Edge _headers file exists');
 assert(fs.existsSync('src/app/error.tsx') && fs.existsSync('src/app/global-error.tsx'), 'Error boundaries present for zero 500 fault tolerance');
 
