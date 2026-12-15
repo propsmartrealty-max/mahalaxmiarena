@@ -80,7 +80,7 @@ export default function Philosophy() {
                 </li>
                 <li>
                   <i className="ri-checkbox-circle-fill" aria-hidden="true"></i>{" "}
-                  <span>A professionally run sports club operated by ILESEUM Sports Management.</span>
+                  <span>A professionally run sports club operated by ARENA CLUB.</span>
                 </li>
                 <li>
                   <i className="ri-checkbox-circle-fill" aria-hidden="true"></i>{" "}

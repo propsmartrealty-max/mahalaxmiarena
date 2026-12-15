@@ -59,7 +59,7 @@ export default function Masterplan() {
             <span className="mp-tick"><i className="ri-stack-line" aria-hidden="true"></i> Up to 34 Floors</span>
             <span className="mp-tick"><i className="ri-trophy-line" aria-hidden="true"></i> 30+ Integrated Amenities</span>
             <span className="mp-tick"><i className="ri-road-map-line" aria-hidden="true"></i> 9M Fire Driveway Loop</span>
-            <span className="mp-tick"><i className="ri-shield-user-line" aria-hidden="true"></i> ILESEUM Sports Management</span>
+            <span className="mp-tick"><i className="ri-shield-user-line" aria-hidden="true"></i> ARENA CLUB Management</span>
             <span className="mp-tick"><i className="ri-home-4-line" aria-hidden="true"></i> 2, 3 &amp; 4 BHK Residences</span>
             <span className="mp-tick"><i className="ri-water-flash-line" aria-hidden="true"></i> Elevated Infinity Pool</span>
             <span className="mp-tick"><i className="ri-leaf-line" aria-hidden="true"></i> Japanese Forest Bathing Temple</span>
@@ -114,7 +114,7 @@ export default function Masterplan() {
                 
                 {/* Club Zone */}
                 <rect onClick={() => handleZoneClick('club')} x="262" y="148" width="180" height="188" rx="12" fill="url(#clubGrad)" stroke="#00F5D4" strokeWidth="1.5" className={`mp-zone ${activeId === 'club' ? 'selected' : ''}`} style={{ cursor: "pointer" }}/>
-                <text x="352" y="228" textAnchor="middle" fill="#00F5D4" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="700" style={{ pointerEvents: "none" }}>CLUB ILESEUM</text>
+                <text x="352" y="228" textAnchor="middle" fill="#00F5D4" fontSize="11" fontFamily="Plus Jakarta Sans" fontWeight="700" style={{ pointerEvents: "none" }}>ARENA CLUB</text>
                 <text x="352" y="244" textAnchor="middle" fill="rgba(0,245,212,0.65)" fontSize="9" fontFamily="Plus Jakarta Sans" style={{ pointerEvents: "none" }}>INFINITY POOL · GYM</text>
                 <text x="352" y="260" textAnchor="middle" fill="rgba(255,255,255,0.35)" fontSize="8" fontFamily="Plus Jakarta Sans" style={{ pointerEvents: "none" }}>BADMINTON · SQUASH</text>
                 
@@ -199,7 +199,7 @@ export default function Masterplan() {
             {/* Legend */}
             <div className="mp-legend">
               <div className="mp-legend-item"><span className="mp-leg-dot" style={{ background: "#DFFE00" }}></span>Sports Arena</div>
-              <div className="mp-legend-item"><span className="mp-leg-dot" style={{ background: "#00F5D4" }}></span>Club ILESEUM</div>
+              <div className="mp-legend-item"><span className="mp-leg-dot" style={{ background: "#00F5D4" }}></span>ARENA CLUB</div>
               <div className="mp-legend-item"><span className="mp-leg-dot" style={{ background: "#F15BB5" }}></span>Zen Gardens</div>
               <div className="mp-legend-item"><span className="mp-leg-dot" style={{ background: "#D6BCFF" }}></span>Phase 1 Towers</div>
               <div className="mp-legend-item"><span className="mp-leg-dot" style={{ background: "#9B5DE5" }}></span>All Towers</div>
@@ -259,7 +259,7 @@ export default function Masterplan() {
           <div className="mp-stat-pill"><i className="ri-run-line" aria-hidden="true"></i><div><span>80,000</span><span>Sq. Ft. Sports</span></div></div>
           <div className="mp-stat-pill"><i className="ri-trophy-line" aria-hidden="true"></i><div><span className="mp-stat-num">30+</span><span>Amenities</span></div></div>
           <div className="mp-stat-pill"><i className="ri-map-pin-2-line" aria-hidden="true"></i><div><span>2.4 km</span><span>To Metro</span></div></div>
-          <div className="mp-stat-pill"><i className="ri-shield-user-line" aria-hidden="true"></i><div><span>ILESEUM</span><span>Sports Ops</span></div></div>
+          <div className="mp-stat-pill"><i className="ri-shield-user-line" aria-hidden="true"></i><div><span>ARENA CLUB</span><span>Sports Ops</span></div></div>
         </div>
 
         {/* Amenities */}
@@ -292,7 +292,7 @@ export default function Masterplan() {
             { (activeFilter === 'all' || activeFilter === 'indoor') && <div className="amenity-category-card" data-category="indoor">
               <div className="cat-header">
                 <div className="cat-icon"><i className="ri-trophy-line" aria-hidden="true"></i></div>
-                <div><h4>Club ILESEUM Indoor</h4><p>Climate-Controlled Sports Hub</p></div>
+                <div><h4>ARENA CLUB Indoor</h4><p>Climate-Controlled Sports Hub</p></div>
                 <span className="cat-count">8</span>
               </div>
               <ul className="cat-items">

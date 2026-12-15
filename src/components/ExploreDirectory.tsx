@@ -139,10 +139,13 @@ export default function ExploreDirectory({ microMarkets, intents }: ExploreDirec
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {activeIntents.map((intent) => {
                   const intentDisplay = intent.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                  const targetSlug = (intent === '2-bhk' || intent === '3-bhk' || intent === '4-bhk')
+                    ? `luxury-${intent}-flats-${loc}`
+                    : `${intent}-flats-${loc}`;
                   return (
                     <li key={intent}>
                       <Link
-                        href={`/${intent}-flats-${loc}`}
+                        href={`/${targetSlug}`}
                         style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none', fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
                         className="hover-neon-text"
                       >

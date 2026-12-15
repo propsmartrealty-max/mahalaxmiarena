@@ -20,7 +20,7 @@ export const MP_DATA = {
       ]
     },
     club: {
-      name: 'Club ILESEUM',
+      name: 'ARENA CLUB',
       badge: 'INDOOR HUB',
       badgeColor: '#00F5D4',
       sub: 'Infinity Pool · Gym · Badminton · Squash · Co-Work',
@@ -67,7 +67,7 @@ export const MP_DATA = {
     B3: { name: 'Tower B3', badge: 'ALL TOWERS', badgeColor: '#9B5DE5', sub: '34 Floors · 2–4 BHK', specs: [{ val: '34', lab: 'Floors' }, { val: '2–4', lab: 'BHK' }, { val: '3000', lab: 'mm Height' }], list: ['2 BHK Luxury (830–1,206 Sq. Ft.)', '3 BHK Configurations available', '4 BHK Sky Residence available', '100% DG Generator Backup on All Common Areas', 'Earthquake-Resistant RCC Frame Construction'] },
     C1: { name: 'Tower C1', badge: 'ALL TOWERS', badgeColor: '#9B5DE5', sub: '34 Floors · 2 & 3 BHK', specs: [{ val: '34', lab: 'Floors' }, { val: '2 & 3', lab: 'BHK' }, { val: '3000', lab: 'mm Height' }], list: ['2 BHK Luxury Sports Residence', '3 BHK Smart Family Residence', 'Aluminium Formwork Shear-Wall Construction', 'Dedicated Safe Kids Pool & Splash Zone views', 'Creche & Early Learning Centre access'] },
     C2: { name: 'Tower C2', badge: 'ALL TOWERS', badgeColor: '#9B5DE5', sub: '34 Floors · 2 & 3 BHK', specs: [{ val: '34', lab: 'Floors' }, { val: '2 & 3', lab: 'BHK' }, { val: '3000', lab: 'mm Height' }], list: ['2 BHK Luxury Sports Residence', '3 BHK Smart Family Residence', 'Two Luxury Designer Guest Suites in Club', 'Premium Sports Bar & Architectural Cafe access', 'Full-Height Dado Tiles in All Bathrooms'] },
-    D1: { name: 'Tower D1', badge: 'ALL TOWERS', badgeColor: '#9B5DE5', sub: '34 Floors · 1–3 BHK', specs: [{ val: '34', lab: 'Floors' }, { val: '1–3', lab: 'BHK' }, { val: '3000', lab: 'mm Height' }], list: ['1 BHK Compact & 2 BHK Luxury options', '3 BHK Smart Residence available', 'Direct ILESEUM Sports OS access', 'Scenic views of Zen Gardens & forest zone', 'High-Speed Elevator 2.5 metres/second'] },
+    D1: { name: 'Tower D1', badge: 'ALL TOWERS', badgeColor: '#9B5DE5', sub: '34 Floors · 1–3 BHK', specs: [{ val: '34', lab: 'Floors' }, { val: '1–3', lab: 'BHK' }, { val: '3000', lab: 'mm Height' }], list: ['1 BHK Compact & 2 BHK Luxury options', '3 BHK Smart Residence available', 'Direct ARENA CLUB Sports OS access', 'Scenic views of Zen Gardens & forest zone', 'High-Speed Elevator 2.5 metres/second'] },
     D2: { name: 'Tower D2', badge: 'ALL TOWERS', badgeColor: '#9B5DE5', sub: '34 Floors · 1–3 BHK', specs: [{ val: '34', lab: 'Floors' }, { val: '1–3', lab: 'BHK' }, { val: '3000', lab: 'mm Height' }], list: ['1 BHK Compact & 2 BHK options', '3 BHK Smart Residence available', 'Concealed Copper Wiring with ISI-Grade MCBs', 'Modular Switches by Legrand/Schneider', 'Fire-Rated Doors & 8-Zone Security Alarm'] },
     D3: { name: 'Tower D3', badge: 'ALL TOWERS', badgeColor: '#9B5DE5', sub: '34 Floors · 1–3 BHK', specs: [{ val: '34', lab: 'Floors' }, { val: '1–3', lab: 'BHK' }, { val: '3000', lab: 'mm Height' }], list: ['1 BHK Compact Sports Residence', '2 BHK Luxury Sports Residence', '3 BHK Smart Residence available', 'Stone Tile Kitchen Platform with SS Sink', '15mm Stone Platform & Dado Kitchen Tiles'] }
   }

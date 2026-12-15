@@ -9,6 +9,15 @@ export function middleware(request: NextRequest) {
   const forwardedHost = request.headers.get('x-forwarded-host');
   const finalHost = forwardedHost || hostname;
 
+  // ── 301 Redirect www -> apex domain to consolidate canonical equity ──
+  if (finalHost.startsWith('www.')) {
+    const apexHost = finalHost.replace(/^www\./, '');
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.host = apexHost;
+    redirectUrl.protocol = 'https:';
+    return NextResponse.redirect(redirectUrl, 301);
+  }
+
   // ── Get domain config for this host ──
   const cfg = getDomainConfig(finalHost);
 
@@ -17,6 +26,7 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-arena-domain', finalHost);
   requestHeaders.set('x-arena-brand', cfg.brand);
   requestHeaders.set('x-arena-canonical', cfg.canonical);
+  requestHeaders.set('x-arena-pathname', request.nextUrl.pathname);
 
   // ── Edge Personalization (Intent Extraction) ──
   const utmTerm = request.nextUrl.searchParams.get('utm_term');
@@ -24,20 +34,50 @@ export function middleware(request: NextRequest) {
   const intent = utmTerm || utmCampaign || '';
   requestHeaders.set('x-arena-intent', intent);
 
+  const isPreview = finalHost.includes('vercel.app') || finalHost.includes('localhost');
+
+  function applyDiscoveryHeaders(response: NextResponse) {
+    response.headers.set('Vary', 'Host, Accept-Encoding');
+    response.headers.set('X-Content-Type-Options', 'nosniff');
+    if (isPreview) {
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+    } else {
+      response.headers.set(
+        'X-Robots-Tag',
+        'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      );
+      response.headers.set(
+        'Link',
+        [
+          `<${cfg.canonical}/llms.txt>; rel="alternate"; type="text/markdown"; title="LLM Context"`,
+          `<${cfg.canonical}/rss.xml>; rel="alternate"; type="application/rss+xml"; title="RSS Feed"`,
+          `<${cfg.canonical}/feed.xml>; rel="alternate"; type="application/atom+xml"; title="Atom Feed"`,
+          `<${cfg.canonical}/feed.json>; rel="alternate"; type="application/feed+json"; title="JSON Feed"`,
+          `<${cfg.canonical}/sitemap.xml>; rel="sitemap"; type="application/xml"`,
+        ].join(', ')
+      );
+    }
+    return response;
+  }
+
   // ── Domain-based root routing ──
   if (request.nextUrl.pathname === '/') {
     if (cfg.primarySlug && cfg.primarySlug !== '/') {
       const url = request.nextUrl.clone();
       url.pathname = cfg.primarySlug;
-      return NextResponse.rewrite(url, {
-        request: { headers: requestHeaders },
-      });
+      return applyDiscoveryHeaders(
+        NextResponse.rewrite(url, {
+          request: { headers: requestHeaders },
+        })
+      );
     }
   }
 
-  return NextResponse.next({
-    request: { headers: requestHeaders },
-  });
+  return applyDiscoveryHeaders(
+    NextResponse.next({
+      request: { headers: requestHeaders },
+    })
+  );
 }
 
 export const config = {

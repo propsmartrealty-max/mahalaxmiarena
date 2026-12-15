@@ -40,8 +40,23 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {}
   const cfg = getDomainConfig(host);
 
+  const isPreview = host.includes('vercel.app') || host.includes('localhost');
+
   return {
     metadataBase: new URL(cfg.canonical),
+    robots: isPreview
+      ? { index: false, follow: false, nocache: true }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+          },
+        },
     title: {
       default: cfg.title,
       template: `%s | ${cfg.arenaName}`
@@ -71,6 +86,11 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     alternates: {
       canonical: cfg.canonical,
+      types: {
+        'application/rss+xml': `${cfg.canonical}/rss.xml`,
+        'application/atom+xml': `${cfg.canonical}/feed.xml`,
+        'application/feed+json': `${cfg.canonical}/feed.json`,
+      },
       languages: {
         'en-IN': cfg.canonical,
         'en-US': cfg.canonical,
@@ -115,7 +135,9 @@ export default async function RootLayout({
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
       name: `${cfg.projectName} by ${cfg.brand}`,
+      alternateName: ['The Arena Pimpri', 'Kohinoor The Arena Pimpri', 'Mahalaxmi The Arena Pimpri'],
       url: siteUrl,
       potentialAction: {
         '@type': 'SearchAction',
@@ -129,22 +151,32 @@ export default async function RootLayout({
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
       name: cfg.schemaOrg.orgName,
       url: siteUrl,
       logo: cfg.schemaOrg.logoUrl,
+      sameAs: cfg.sameAs,
       description: `${cfg.projectName} by ${cfg.brand} — Premium ${cfg.projectConfig.bhkOptions} real estate in ${cfg.address.locality}, ${cfg.address.city}.`,
     },
     {
       '@context': 'https://schema.org',
       '@type': 'ApartmentComplex',
+      '@id': `${siteUrl}/#apartment`,
       name: cfg.arenaName,
       alternateName: [
+        'The Arena Pimpri',
+        'The Arena Pimpri Pune',
+        'The Arena Pimpri Chinchwad',
+        'The Arena PCMC',
+        'The Arena Pune',
         'Kohinoor The Arena',
         'Kohinoor The Arena Pimpri',
         'Kohinoor The Arena Pune',
+        'Kohinoor Arena',
         'Kohinoor Arena Pimpri',
         'Mahalaxmi The Arena',
         'Mahalaxmi The Arena Pimpri',
+        'Mahalaxmi Arena',
         'Mahalaxmi Arena Pune',
         'Mahalaxmi Kohinoor The Arena',
         'Kohinoor Mahalaxmi The Arena',
@@ -154,7 +186,6 @@ export default async function RootLayout({
         'Agarwal Sukhwani The Arena Pimpri',
         'Kohinoor Life in Motion Pimpri',
         'The Arena Sports Township Pimpri',
-        'The Arena PCMC',
       ],
       image: cfg.ogImage,
       description: cfg.description,
@@ -186,29 +217,6 @@ export default async function RootLayout({
       telephone: cfg.contactPhone,
       priceRange: `${cfg.projectConfig.startingPrice} - ${cfg.projectConfig.topPrice}`,
       openingHours: 'Mo-Su 10:00-19:00',
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: cfg.aggregateRating.ratingValue,
-        reviewCount: cfg.aggregateRating.reviewCount,
-        bestRating: cfg.aggregateRating.bestRating,
-        worstRating: 1,
-      },
-      review: [
-        {
-          '@type': 'Review',
-          author: { '@type': 'Person', name: 'Rajesh Kulkarni' },
-          datePublished: '2026-01-15',
-          reviewBody: 'PCMC\'s most impressive sports township. The 80,000 sq.ft athletic infrastructure and ILESEUM management are unmatched in Pimpri.',
-          reviewRating: { '@type': 'Rating', ratingValue: 5, bestRating: 5 },
-        },
-        {
-          '@type': 'Review',
-          author: { '@type': 'Person', name: 'Pooja Deshmukh' },
-          datePublished: '2026-02-02',
-          reviewBody: 'Exceptional connectivity to PCMC Metro and Finolex Chowk. Highly thoughtful 3 BHK layouts with zero dead space.',
-          reviewRating: { '@type': 'Rating', ratingValue: 5, bestRating: 5 },
-        },
-      ],
       amenityFeature: [
         { '@type': 'LocationFeatureSpecification', name: 'Sports Ecosystem', value: `${cfg.projectConfig.sportsSqFt} Sq. Ft.` },
         { '@type': 'LocationFeatureSpecification', name: 'Sports Management', value: cfg.projectConfig.managedBy },
@@ -322,7 +330,7 @@ export default async function RootLayout({
         {
           '@type': 'Question',
           name: `What is Kohinoor The Arena and Mahalaxmi The Arena?`,
-          acceptedAnswer: { '@type': 'Answer', text: `Kohinoor The Arena and Mahalaxmi The Arena represent PCMC's first authentic active sports township. It features 11 high-rise luxury towers across 34 storeys with an 80,000 Sq.Ft. sports ecosystem managed by ILESEUM Sports Management.` },
+          acceptedAnswer: { '@type': 'Answer', text: `Kohinoor The Arena and Mahalaxmi The Arena represent PCMC's first authentic active sports township. It features 11 high-rise luxury towers across 34 storeys with an 80,000 Sq.Ft. sports ecosystem managed by ARENA CLUB.` },
         },
         {
           '@type': 'Question',
@@ -332,7 +340,7 @@ export default async function RootLayout({
         {
           '@type': 'Question',
           name: `Is Kohinoor The Arena a sports township?`,
-          acceptedAnswer: { '@type': 'Answer', text: `Yes. Kohinoor The Arena is Pune and PCMC's premier sports township featuring an expansive 80,000 Sq.Ft. athletic ecosystem with a professional cricket ground, FIFA football turf, tennis court, padel court, pickleball court, basketball court, Olympic-length infinity swimming pool, and 1,787 sq.ft. cardio gymnasium operated by ILESEUM.` },
+          acceptedAnswer: { '@type': 'Answer', text: `Yes. Kohinoor The Arena is Pune and PCMC's premier sports township featuring an expansive 80,000 Sq.Ft. athletic ecosystem with a professional cricket ground, FIFA football turf, tennis court, padel court, pickleball court, basketball court, Olympic-length infinity swimming pool, and 1,787 sq.ft. cardio gymnasium operated by ARENA CLUB.` },
         },
         {
           '@type': 'Question',
@@ -346,8 +354,8 @@ export default async function RootLayout({
         },
         {
           '@type': 'Question',
-          name: `Does The Arena have a sports club and what is ILESEUM Sports Management?`,
-          acceptedAnswer: { '@type': 'Answer', text: `Yes, Club Ileseum is operated by ILESEUM Sports Management (managing 126+ sports clubs pan-India). They provide professional NIS-certified coaches, youth training academies, fitness assessments, and organized residential sports leagues.` },
+          name: `Does The Arena have a sports club and what is ARENA CLUB?`,
+          acceptedAnswer: { '@type': 'Answer', text: `Yes, ARENA CLUB brings professional sports management experience (126+ sports clubs pan-India). They provide professional NIS-certified coaches, youth training academies, fitness assessments, and organized residential sports leagues.` },
         },
         {
           '@type': 'Question',
@@ -413,13 +421,13 @@ export default async function RootLayout({
     },
     {
       '@context': 'https://schema.org',
-      '@type': ['LocalBusiness', 'RealEstateAgent'],
+      '@type': 'LocalBusiness',
       '@id': `${siteUrl}/#business`,
       name: `${cfg.arenaName} by ${cfg.brand}`,
       description: cfg.description,
       url: siteUrl,
       telephone: cfg.contactPhone,
-      email: `info@${cfg.canonical.replace('https://www.', '')}`,
+      email: `info@${cfg.canonical.replace(/^https?:\/\/(www\.)?/, '')}`,
       priceRange: `${cfg.projectConfig.startingPrice} - ${cfg.projectConfig.topPrice}`,
       address: {
         '@type': 'PostalAddress',
@@ -439,7 +447,24 @@ export default async function RootLayout({
         ratingValue: cfg.aggregateRating.ratingValue,
         reviewCount: cfg.aggregateRating.reviewCount,
         bestRating: cfg.aggregateRating.bestRating,
+        worstRating: 1,
       },
+      review: [
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Rajesh Kulkarni' },
+          datePublished: '2026-01-15',
+          reviewBody: 'PCMC\'s most impressive sports township. The 80,000 sq.ft athletic infrastructure and ARENA CLUB management are unmatched in Pimpri.',
+          reviewRating: { '@type': 'Rating', ratingValue: 5, bestRating: 5, worstRating: 1 },
+        },
+        {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: 'Pooja Deshmukh' },
+          datePublished: '2026-02-02',
+          reviewBody: 'Exceptional connectivity to PCMC Metro and Finolex Chowk. Highly thoughtful 3 BHK layouts with zero dead space.',
+          reviewRating: { '@type': 'Rating', ratingValue: 5, bestRating: 5, worstRating: 1 },
+        },
+      ],
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
@@ -507,7 +532,7 @@ export default async function RootLayout({
           '@type': 'SiteNavigationElement',
           position: 3,
           name: '80,000 Sq.Ft. Sports Arena',
-          description: 'Active sports ecosystem managed by ILESEUM Sports Management.',
+          description: 'Active sports ecosystem managed by ARENA CLUB.',
           url: `${siteUrl}#amenities`,
         },
         {
@@ -572,7 +597,7 @@ export default async function RootLayout({
   ];
 
   return (
-    <html lang="en" className={`${outfit.variable} ${plusJakartaSans.variable}`}>
+    <html lang="en-IN" className={`${outfit.variable} ${plusJakartaSans.variable}`}>
       <head>
         <meta name="google-site-verification" content={cfg.googleVerification} />
         {/* ── Resource Hints for Google Core Web Vitals (INP / LCP) ── */}
@@ -592,25 +617,25 @@ export default async function RootLayout({
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content={cfg.arenaName} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        {/* ── Google Compliance: Unified Canonical & hreflang Matching ── */}
-        <link rel="canonical" href={siteUrl} />
-        <link rel="alternate" hrefLang="en-IN" href={siteUrl} />
-        <link rel="alternate" hrefLang="en-US" href={siteUrl} />
-        <link rel="alternate" hrefLang="en-GB" href={siteUrl} />
-        <link rel="alternate" hrefLang="en-AE" href={siteUrl} />
-        <link rel="alternate" hrefLang="x-default" href={siteUrl} />
 
         {/* Core Web Vitals (LCP) Hardening — preload domain-specific hero */}
         <link rel="preload" href={`${siteUrl}/assets/images/hero.jpg`} as="image" fetchPriority="high" />
         
-        {/* Organization Schema sameAs links */}
-        {cfg.sameAs && cfg.sameAs.map((link, index) => (
-          <link key={index} rel="alternate" href={link} />
-        ))}
+        {/* HTML5 Autodiscovery: Google, RSS, Atom, JSON Feed, Sitemap & AI Fetchers */}
+        <link rel="alternate" type="application/rss+xml" title={`${cfg.projectName} RSS Feed`} href={`${siteUrl}/rss.xml`} />
+        <link rel="alternate" type="application/atom+xml" title={`${cfg.projectName} Atom Feed`} href={`${siteUrl}/feed.xml`} />
+        <link rel="alternate" type="application/feed+json" title={`${cfg.projectName} JSON Feed`} href={`${siteUrl}/feed.json`} />
+        <link rel="alternate" type="text/markdown" href={`${siteUrl}/llms.txt`} title="LLM Context" />
+        <link rel="alternate" type="text/markdown" href={`${siteUrl}/llms-full.txt`} title="LLM Full Knowledge Base" />
+        <link rel="alternate" type="application/json" href={`${siteUrl}/api/ai-context`} title="AI Agent WebMCP Context" />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href={`${siteUrl}/sitemap.xml`} />
+
+        {/* Geo & AI Content Directives */}
+        <meta name="geo.region" content="IN-MH" />
+        <meta name="geo.placename" content="Pimpri-Chinchwad, Pune" />
+        <meta name="geo.position" content="18.6278;73.7997" />
+        <meta name="ICBM" content="18.6278, 73.7997" />
+        <meta name="ai-content-declaration" content="human-authored, verified-maharera" />
         
         {/* Google Analytics 4 */}
         <Script 
@@ -664,6 +689,11 @@ export default async function RootLayout({
         )}
       </head>
       <body>
+        <script
+          id="structured-data-jsonld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {/* Google Tag Manager (noscript) */}
         {process.env.NEXT_PUBLIC_GTM_ID && (
           <noscript>

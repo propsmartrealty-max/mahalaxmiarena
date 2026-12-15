@@ -28,7 +28,7 @@ assert(domains.includes('kohinoorthearena.in'), 'Domain kohinoorthearena.in regi
 assert(domains.includes('mahalaxmithearena.in'), 'Domain mahalaxmithearena.in registered in config');
 
 for (const [d, cfg] of Object.entries(DOMAIN_CONFIGS)) {
-  assert(cfg.canonical.startsWith('https://www.'), `${d} canonical strictly enforces https://www.`);
+  assert(cfg.canonical.startsWith('https://') && !cfg.canonical.startsWith('https://www.'), `${d} canonical strictly enforces https:// apex domain`);
   assert(cfg.mahaRera.length > 5, `${d} has valid legal MahaRERA registration number`);
   assert(cfg.keywords.length >= 20, `${d} master keyword bank populated (${cfg.keywords.length} terms)`);
   assert(cfg.sameAs.length >= 5, `${d} knowledge graph entity sameAs links verified`);
@@ -40,6 +40,16 @@ const matrix = generatePSEOMatrix();
 assert(matrix.length >= 10000, `PSEO matrix generated ${matrix.length} high-intent landing pages`);
 
 const expectedSlugs = [
+  'the-arena-pimpri-pune',
+  'the-arena-pimpri-price-list',
+  'the-arena-pimpri-floor-plans',
+  'the-arena-pimpri-brochure-download',
+  'the-arena-pimpri-reviews-and-rating',
+  'the-arena-pimpri-maharera-details',
+  'kohinoor-the-arena-pimpri-pune',
+  'kohinoor-the-arena-pimpri-reviews',
+  'kohinoor-the-arena-pimpri-floor-plans',
+  'kohinoor-the-arena-pimpri-maharera',
   'mahalaxmi-kohinoor-pimpri',
   'mahalaxmi-kohinoor-2-bhk-pimpri',
   'mahalaxmi-kohinoor-3-bhk-pimpri',
@@ -53,9 +63,12 @@ const expectedSlugs = [
 ];
 
 for (const slug of expectedSlugs) {
-  const found = matrix.find(p => p.slug === slug);
-  assert(!!found, `Master Keyword Hub exists: /${slug}`);
+  const idx = matrix.findIndex(p => p.slug === slug);
+  assert(idx !== -1 && idx < 10000, `Master Keyword Hub exists in top 10,000 sitemap slice: /${slug} (index ${idx})`);
 }
+
+assert(fs.existsSync('src/app/the-arena-pimpri/page.tsx'), 'Dedicated /the-arena-pimpri pillar route exists');
+assert(fs.existsSync('src/app/the-arena-pimpri/[intent]/page.tsx'), 'Dedicated /the-arena-pimpri/[intent] route exists');
 
 const slugSet = new Set(matrix.map(p => p.slug));
 assert(slugSet.size === matrix.length, `All ${matrix.length} PSEO slugs are strictly unique (0 duplicate collision)`);
@@ -77,6 +90,11 @@ assert(sanitizedXSS === 'alert(&quot;hack&quot;)Rahul Sharma', 'Deep sanitizer s
 assert(fs.existsSync('src/app/.well-known/security.txt/route.ts'), 'RFC 9116 security.txt route exists');
 assert(fs.existsSync('src/app/opensearch.xml/route.ts'), 'OpenSearch XML route exists');
 assert(fs.existsSync('src/app/llms.txt/route.ts'), 'LLMs AI knowledge hub route exists');
+assert(fs.existsSync('src/app/llms-full.txt/route.ts'), 'LLMs Full knowledge base route exists');
+assert(fs.existsSync('src/app/rss.xml/route.ts'), 'RSS 2.0 feed route exists');
+assert(fs.existsSync('src/app/feed.xml/route.ts'), 'Atom 1.0 feed route exists');
+assert(fs.existsSync('src/app/feed.json/route.ts'), 'JSON Feed 1.1 route exists');
+assert(fs.existsSync('public/_headers'), 'Cloudflare Edge _headers file exists');
 assert(fs.existsSync('src/app/error.tsx') && fs.existsSync('src/app/global-error.tsx'), 'Error boundaries present for zero 500 fault tolerance');
 
 console.log(`\n======================================================`);

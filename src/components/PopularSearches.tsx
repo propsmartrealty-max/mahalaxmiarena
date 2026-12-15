@@ -10,9 +10,8 @@ export default function PopularSearches() {
     p.category === "Master Real Estate Hub" || 
     p.slug.includes("pcmc-metro") || 
     p.slug.includes("kohinoor-world-towers") ||
-    p.slug.includes("pimpri-madhe") ||
-    p.slug.includes("under-1-crore")
-  ).slice(0, 45);
+    p.slug.includes("pimpri-madhe")
+  ).slice(0, 50);
 
   return (
     <section style={{ padding: '4rem 0', background: '#090514', borderTop: '1px solid rgba(255,255,255,0.05)' }}>

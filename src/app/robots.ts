@@ -25,11 +25,21 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         userAgent: 'Googlebot',
         allow: [
           '/',
+          '/kohinoor-the-arena-pimpri',
+          '/the-arena-pimpri',
+          '/mahalaxmi-the-arena-pimpri',
+          '/rss.xml',
+          '/feed.xml',
+          '/feed.json',
+          '/sitemap.xml',
+          '/llms.txt',
+          '/llms-full.txt',
           '/_next/static/',
           '/_next/image/',
           '/assets/',
-          '/api/og',        // Dynamic OG image generation — must be crawlable
-          '/api/favicon',   // Dynamic domain-specific favicon — must be crawlable
+          '/api/og',
+          '/api/favicon',
+          '/api/ai-context',
         ],
         disallow: [
           '/api/lead',
@@ -38,6 +48,16 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           '/api/google-index',
           '/api/health',
         ],
+      },
+      {
+        userAgent: 'Google-InspectionTool',
+        allow: ['/', '/_next/static/', '/_next/image/', '/assets/', '/api/og', '/api/favicon'],
+        disallow: ['/api/lead', '/api/cron', '/api/test-email', '/api/google-index', '/api/health'],
+      },
+      {
+        userAgent: 'Google-CloudVertexBot',
+        allow: ['/', '/llms.txt', '/llms-full.txt', '/api/ai-context', '/rss.xml', '/feed.xml', '/feed.json'],
+        disallow: ['/api/lead', '/api/cron', '/api/test-email', '/api/google-index', '/api/health'],
       },
       {
         userAgent: 'Googlebot-Image',
@@ -140,16 +160,69 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       },
 
       // ════════════════════════════════════════════════════
-      // TIER 4: BLOCK — AI Scrapers (content theft)
+      // TIER 4: AI Search Engines, Answer Engines & Agentic Browsing
+      // Full prioritized indexing for ChatGPT Search, Perplexity, Claude,
+      // Google Gemini / SGE, Apple Intelligence, DeepSeek, and Meta AI
       // ════════════════════════════════════════════════════
-      { userAgent: 'GPTBot',          disallow: '/' },
-      { userAgent: 'ChatGPT-User',    disallow: '/' },
+      ...[
+        'GPTBot',
+        'OAI-SearchBot',
+        'ChatGPT-User',
+        'ClaudeBot',
+        'Claude-Web',
+        'Claude-User',
+        'Claude-SearchBot',
+        'anthropic-ai',
+        'PerplexityBot',
+        'Perplexity-User',
+        'Applebot-Extended',
+        'Google-Extended',
+        'GoogleOther',
+        'cohere-ai',
+        'Meta-ExternalAgent',
+        'Meta-ExternalFetcher',
+        'meta-externalfetcher',
+        'FacebookBot',
+        'DeepSeekBot',
+        'MistralAI-User',
+        'GrokBot',
+        'xAI-Bot',
+        'Amazonbot',
+        'YouBot',
+        'DuckAssistBot',
+      ].map((bot) => ({
+        userAgent: bot,
+        allow: [
+          '/',
+          '/kohinoor-the-arena-pimpri',
+          '/the-arena-pimpri',
+          '/mahalaxmi-the-arena-pimpri',
+          '/llms.txt',
+          '/llms-full.txt',
+          '/rss.xml',
+          '/feed.xml',
+          '/feed.json',
+          '/sitemap.xml',
+          '/api/ai-context',
+          '/api/og',
+          '/api/favicon',
+          '/assets/',
+          '/_next/static/',
+          '/_next/image/',
+        ],
+        disallow: [
+          '/api/lead',
+          '/api/cron',
+          '/api/test-email',
+          '/api/google-index',
+          '/api/health',
+        ],
+      })),
+
+      // ════════════════════════════════════════════════════
+      // TIER 5: BLOCK — Unverified Data Scrapers (content theft)
+      // ════════════════════════════════════════════════════
       { userAgent: 'CCBot',           disallow: '/' },
-      { userAgent: 'anthropic-ai',    disallow: '/' },
-      { userAgent: 'Claude-Web',      disallow: '/' },
-      { userAgent: 'ClaudeBot',       disallow: '/' },
-      { userAgent: 'cohere-ai',       disallow: '/' },
-      { userAgent: 'PerplexityBot',   disallow: '/' },
       { userAgent: 'Bytespider',      disallow: '/' },
       { userAgent: 'PetalBot',        disallow: '/' },
       { userAgent: 'omgili',          disallow: '/' },
@@ -174,7 +247,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       // ════════════════════════════════════════════════════
       {
         userAgent: '*',
-        allow: ['/', '/api/og', '/api/favicon'],
+        allow: ['/', '/rss.xml', '/feed.xml', '/feed.json', '/llms.txt', '/llms-full.txt', '/api/og', '/api/favicon'],
         disallow: [
           '/api/lead',
           '/api/cron',
@@ -187,7 +260,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     ],
     sitemap: [
       cfg.sitemapUrl,
-      `${cfg.canonical}/sitemap/0.xml`,
     ],
     host: cfg.canonical,
   };

@@ -9,9 +9,9 @@ const floorPlans = [
     title: 'Master Plan',
     size: '80,000 Sq.Ft. Estate',
     basePriceINR: 0,
-    description: 'Explore the 34-storey architectural marvels surrounded by 80,000 Sq.Ft. of sports and lifestyle amenities. Featuring the exclusive Ileseum Club, multi-purpose lawns, and serene gardens.',
+    description: 'Explore the 34-storey architectural marvels surrounded by 80,000 Sq.Ft. of sports and lifestyle amenities. Featuring the exclusive ARENA CLUB, multi-purpose lawns, and serene gardens.',
     image: '/assets/images/master_plan.jpg',
-    features: ['Ileseum Club & Sports Complex', 'Dedicated Residential Entry', 'Expansive Green Spaces']
+    features: ['ARENA CLUB & Sports Complex', 'Dedicated Residential Entry', 'Expansive Green Spaces']
   },
   {
     id: '2bhk',

@@ -1,13 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useAppContext, Currency } from "@/context/AppContext";
 
+const emptySubscribe = () => () => {};
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const isKohinoor = useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.hostname.includes('kohinoor'),
+    () => false
+  );
   const { currency, setCurrency, shortlist, setShortlistDrawerOpen } = useAppContext();
 
   useEffect(() => {
@@ -171,7 +178,7 @@ export default function Navbar() {
             <i className="ri-run-line" aria-hidden="true"></i>
           </div>
           <div className="drawer-brand-name">
-            {typeof window !== 'undefined' && window.location.hostname.includes('kohinoor') ? 'KOHINOOR' : 'MAHALAXMI'} <span>THE ARENA</span>
+            {isKohinoor ? 'KOHINOOR' : 'MAHALAXMI'} <span>THE ARENA</span>
           </div>
         </div>
         <button className="drawer-nav-link" onClick={() => scrollToAndClose('philosophy')}>

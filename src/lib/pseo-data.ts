@@ -36,7 +36,7 @@ const COMPETITOR_CONTEXT: Record<string, string> = {
   "hinjewadi": "Only 15 minutes to Hinjewadi IT Park Phase 1-3 via NH-48 without the daily Hinjewadi traffic choke.",
   "pcmc": "The flagship joint venture township by Mahalaxmi Group and Kohinoor Group.",
   "chinchwad": "Spacious sports township alternative to congested Chinchwad station properties.",
-  "ravet": "Managed by ILESEUM Sports with 80,000 Sq.Ft. of active spaces not found in Ravet.",
+  "ravet": "Managed by ARENA CLUB with 80,000 Sq.Ft. of active spaces not found in Ravet.",
   "baner": "Sports township lifestyle offering larger carpet areas than equivalent Baner apartments.",
   "kharadi": "Stronger capital appreciation and 4.5-5.2% rental yield driven by PCMC's industrial and IT spine.",
   "viman-nagar": "Direct metro & highway connectivity without Viman Nagar density premiums.",
@@ -71,84 +71,34 @@ const PROPERTY_TYPES = [
 export function generatePSEOMatrix(): PSEOPageData[] {
   const pages: PSEOPageData[] = [];
 
-  // ── LAYER 1: Intent × PropertyType × Location ─────────────────────
-  for (const loc of MICRO_MARKETS) {
-    for (const intent of INTENTS) {
-      for (const ptype of PROPERTY_TYPES) {
-        const slug = `${intent}-${ptype}-${loc}`;
-        const locDisplay = capitalize(loc.replace(/-/g, ' '));
-        const intentDisplay = capitalize(intent.replace(/-/g, ' '));
-        const ptypeDisplay = capitalize(ptype.replace(/-/g, ' '));
-        const edge = COMPETITOR_CONTEXT[loc] || `Setting a new benchmark for luxury living in ${locDisplay}.`;
-
-        pages.push({
-          slug,
-          title: `${intentDisplay} ${ptypeDisplay} in ${locDisplay} | The Arena PCMC`,
-          h1: `${intentDisplay} ${ptypeDisplay} in ${locDisplay}`,
-          description: `Discover ${intentDisplay.toLowerCase()} ${ptypeDisplay.toLowerCase()} in ${locDisplay}. The Arena by Mahalaxmi & Kohinoor Group — 80,000 sq.ft. sports township with 2, 3 & 4 BHK luxury residences. ${edge}`,
-          keyword: `${intent.replace(/-/g, ' ')} ${ptype.replace(/-/g, ' ')} ${loc.replace(/-/g, ' ')}`,
-          price: "1.20 Cr",
-          bhk: "2, 3 & 4 BHK",
-          location: locDisplay,
-          category: ptypeDisplay,
-        });
-      }
-    }
-  }
-
-  // ── LAYER 2: BHK × Intent × Location ─────────────────────────────
-  for (const loc of MICRO_MARKETS) {
-    for (const bhk of BHK_CONFIGS) {
-      for (const intent of INTENTS) {
-        const slug = `${intent}-${bhk.val}-flats-${loc}`;
-        const locDisplay = capitalize(loc.replace(/-/g, ' '));
-        const intentDisplay = capitalize(intent.replace(/-/g, ' '));
-        const edge = COMPETITOR_CONTEXT[loc] || `A premium alternative to standard projects in ${locDisplay}.`;
-
-        pages.push({
-          slug,
-          title: `Buy ${intentDisplay} ${bhk.display} Flats in ${locDisplay} | The Arena`,
-          h1: `${intentDisplay} ${bhk.display} Flats in ${locDisplay}`,
-          description: `Looking for ${intentDisplay.toLowerCase()} ${bhk.display} flats in ${locDisplay}? The Arena offers premium ${bhk.display} homes starting ₹${bhk.price} with an 80,000 Sq.Ft. sports ecosystem by ILESEUM. ${edge}`,
-          keyword: `${intent.replace(/-/g, ' ')} ${bhk.display.toLowerCase()} flats in ${loc.replace(/-/g, ' ')}`,
-          price: bhk.price,
-          bhk: bhk.display,
-          location: locDisplay,
-          category: bhk.display,
-        });
-      }
-    }
-  }
-
-  // ── LAYER 3: Price-Range Segment Pages ────────────────────────────
-  const PRICE_RANGES = [
-    { slug: "flats-1-2-crore", label: "Flats Starting 1.2 Crore", price: "1.20 Cr", bhk: "2 BHK" },
-    { slug: "flats-under-1-5-crore", label: "Flats Under 1.5 Crore", price: "1.20 Cr", bhk: "2 BHK" },
-    { slug: "flats-under-2-crore", label: "Flats Under 2 Crore", price: "1.75 Cr", bhk: "3 BHK" },
-    { slug: "luxury-flats-above-2-crore", label: "Luxury Flats Above 2 Crore", price: "2.95 Cr", bhk: "4 BHK" },
-    { slug: "flats-1-5-crore", label: "Flats at 1.5 Crore", price: "1.75 Cr", bhk: "3 BHK" },
-    { slug: "flats-2-crore", label: "Flats at 2 Crore", price: "2.05 Cr", bhk: "3 BHK" },
-  ];
-
-  for (const pr of PRICE_RANGES) {
-    for (const loc of MICRO_MARKETS.slice(0, 25)) {
-      const locDisplay = capitalize(loc.replace(/-/g, ' '));
-      pages.push({
-        slug: `${pr.slug}-${loc}`,
-        title: `${pr.label} in ${locDisplay} PCMC | The Arena`,
-        h1: `${pr.label} in ${locDisplay}`,
-        description: `Find ${pr.label.toLowerCase()} in ${locDisplay}. The Arena offers premium ${pr.bhk} residences starting ₹${pr.price} in Pimpri Chinchwad's premier sports township near PCMC Metro.`,
-        keyword: `${pr.label.toLowerCase()} in ${loc.replace(/-/g, ' ')}`,
-        price: pr.price,
-        bhk: pr.bhk,
-        location: locDisplay,
-        category: pr.label,
-      });
-    }
-  }
-
-  // ── LAYER 4: MASTER KEYWORD INJECTION GRID (User-Specified Master Terms) ──
+  // ── LAYER 0 (PRIORITY 1): MASTER KEYWORD INJECTION GRID ───────────
+  // Placed first so all Master Hubs are guaranteed in sitemap.xml
   const masterCustomPages = [
+    // 0. Exact-Match "The Arena Pimpri" & "Kohinoor The Arena Pimpri" Dominance
+    { slug: "the-arena-pimpri-pune", title: "The Arena Pimpri Pune | Kohinoor & Mahalaxmi 2, 3 & 4 BHK", h1: "The Arena Pimpri Pune", keyword: "the arena pimpri pune", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri, Pune" },
+    { slug: "the-arena-pimpri-price-list", title: "The Arena Pimpri Price List 2026 | 2, 3 & 4 BHK Cost Sheet", h1: "The Arena Pimpri Price List", keyword: "the arena pimpri price", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-pimpri-floor-plans", title: "The Arena Pimpri Floor Plans | 2, 3 & 4 BHK Carpet Area Layouts", h1: "The Arena Pimpri Floor Plans", keyword: "the arena pimpri floor plan", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-pimpri-brochure-download", title: "The Arena Pimpri Brochure PDF Download | Master Plan & Specs", h1: "The Arena Pimpri Brochure Download", keyword: "the arena pimpri brochure", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-pimpri-reviews-and-rating", title: "The Arena Pimpri Reviews, Rating & Buyer Feedback | PCMC", h1: "The Arena Pimpri Reviews & Ratings", keyword: "the arena pimpri reviews", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-pimpri-maharera-details", title: "The Arena Pimpri MahaRERA PR1261012602774 | Legal & RERA", h1: "The Arena Pimpri MahaRERA Details", keyword: "the arena pimpri maharera", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-pimpri-possession-date", title: "The Arena Pimpri Possession Date & Construction Status 2026", h1: "The Arena Pimpri Possession Date", keyword: "the arena pimpri possession date", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-pimpri-location-map", title: "The Arena Pimpri Location Map | Near PCMC Metro & Finolex Chowk", h1: "The Arena Pimpri Location & Connectivity", keyword: "the arena pimpri location", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-pimpri-amenities", title: "The Arena Pimpri Amenities | 80,000 Sq.Ft. ARENA CLUB Sports Arena", h1: "The Arena Pimpri Sports & Club Amenities", keyword: "the arena pimpri amenities", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-pimpri-sample-flat", title: "The Arena Pimpri Sample Flat & VIP Site Visit Booking", h1: "The Arena Pimpri Sample Flat Visit", keyword: "the arena pimpri sample flat", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "the-arena-4-bhk-pimpri", title: "The Arena 4 BHK Pimpri | Sky Penthouses Starting ₹2.95 Cr", h1: "The Arena 4 BHK Pimpri", keyword: "the arena 4 bhk pimpri", price: "2.95 Cr", bhk: "4 BHK", location: "Pimpri" },
+    { slug: "kohinoor-the-arena-pimpri-pune", title: "Kohinoor The Arena Pimpri Pune | Luxury Sports Township", h1: "Kohinoor The Arena Pimpri Pune", keyword: "kohinoor the arena pimpri pune", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri, Pune" },
+    { slug: "kohinoor-the-arena-pimpri-reviews", title: "Kohinoor The Arena Pimpri Reviews, Rating & Pros/Cons", h1: "Kohinoor The Arena Pimpri Reviews", keyword: "kohinoor the arena pimpri reviews", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "kohinoor-the-arena-pimpri-floor-plans", title: "Kohinoor The Arena Pimpri Floor Plans | 2, 3 & 4 BHK Layouts", h1: "Kohinoor The Arena Pimpri Floor Plans", keyword: "kohinoor the arena pimpri floor plan", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "kohinoor-the-arena-pimpri-maharera", title: "Kohinoor The Arena Pimpri MahaRERA PR1261012602774", h1: "Kohinoor The Arena Pimpri MahaRERA", keyword: "kohinoor the arena pimpri maharera", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "kohinoor-the-arena-pimpri-possession-date", title: "Kohinoor The Arena Pimpri Possession Date & Tower Status", h1: "Kohinoor The Arena Pimpri Possession Date", keyword: "kohinoor the arena pimpri possession date", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "kohinoor-the-arena-pimpri-2-bhk-price", title: "Kohinoor The Arena Pimpri 2 BHK Price | Carpet Area & EMI", h1: "Kohinoor The Arena Pimpri 2 BHK Price", keyword: "kohinoor the arena 2 bhk price", price: "1.20 Cr", bhk: "2 BHK", location: "Pimpri" },
+    { slug: "kohinoor-the-arena-pimpri-3-bhk-price", title: "Kohinoor The Arena Pimpri 3 BHK Price | Carpet Area & EMI", h1: "Kohinoor The Arena Pimpri 3 BHK Price", keyword: "kohinoor the arena 3 bhk price", price: "1.75 Cr", bhk: "3 BHK", location: "Pimpri" },
+    { slug: "kohinoor-the-arena-pimpri-4-bhk-price", title: "Kohinoor The Arena Pimpri 4 BHK Price | Sky Residences", h1: "Kohinoor The Arena Pimpri 4 BHK Price", keyword: "kohinoor the arena 4 bhk price", price: "2.95 Cr", bhk: "4 BHK", location: "Pimpri" },
+    { slug: "kohinoor-the-arena-pimpri-contact-number", title: "Kohinoor The Arena Pimpri Contact Number & Sales Office", h1: "Kohinoor The Arena Pimpri Contact & Office", keyword: "kohinoor the arena contact number", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "2-bhk-flats-pimpri", title: "2 BHK Flats in Pimpri | The Arena Sports Township Homes", h1: "2 BHK Flats in Pimpri", keyword: "2 bhk flats pimpri", price: "1.20 Cr", bhk: "2 BHK", location: "Pimpri" },
+    { slug: "3-bhk-flats-pimpri", title: "3 BHK Flats in Pimpri | The Arena Luxury Residences", h1: "3 BHK Flats in Pimpri", keyword: "3 bhk flats pimpri", price: "1.75 Cr", bhk: "3 BHK", location: "Pimpri" },
+    { slug: "4-bhk-flats-pimpri", title: "4 BHK Flats in Pimpri | The Arena Sky Penthouses", h1: "4 BHK Flats in Pimpri", keyword: "4 bhk flats pimpri", price: "2.95 Cr", bhk: "4 BHK", location: "Pimpri" },
+
     // 1. Core Project & Joint Venture
     { slug: "mahalaxmi-kohinoor-pimpri", title: "Mahalaxmi Kohinoor Pimpri | Official Joint Venture Project Pune", h1: "Mahalaxmi Kohinoor Pimpri Project", keyword: "mahalaxmi kohinoor pimpri", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri, PCMC" },
     { slug: "mahalaxmi-kohinoor-pimpri-pune", title: "Mahalaxmi Kohinoor Pimpri Pune | Sports Township & Residences", h1: "Mahalaxmi Kohinoor Pimpri Pune", keyword: "mahalaxmi kohinoor pimpri pune", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri Pune" },
@@ -200,7 +150,7 @@ export function generatePSEOMatrix(): PSEOPageData[] {
     { slug: "4-bhk-luxury-apartments-pimpri", title: "4 BHK Luxury Apartments in Pimpri Pune | High-Rise Sky Penthouses", h1: "4 BHK Luxury Apartments in Pimpri", keyword: "4 bhk luxury apartments pimpri", price: "2.95 Cr", bhk: "4 BHK", location: "Pimpri Chinchwad" },
     { slug: "sports-township-in-pimpri-pune", title: "Sports Township in Pimpri Pune | 80000 Sq.Ft. Athletic Ecosystem", h1: "Sports Township in Pimpri Pune — The Arena", keyword: "sports township in pimpri", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri Pune" },
     { slug: "apartments-with-football-turf-pimpri", title: "Apartments with FIFA Football Turf Pimpri Pune | Active Living", h1: "Apartments with Football Turf Pimpri", keyword: "apartments with football turf pimpri", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
-    { slug: "apartments-with-tennis-court-pimpri", title: "Apartments with Tennis & Padel Courts Pimpri Pune | Club Ileseum", h1: "Apartments with Tennis Court Pimpri", keyword: "apartments with tennis court pimpri", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
+    { slug: "apartments-with-tennis-court-pimpri", title: "Apartments with Tennis & Padel Courts Pimpri Pune | ARENA CLUB", h1: "Apartments with Tennis Court Pimpri", keyword: "apartments with tennis court pimpri", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
     { slug: "apartments-with-infinity-pool-pimpri", title: "Luxury Flats with Olympic Infinity Swimming Pool Pimpri Pune", h1: "Apartments with Infinity Pool Pimpri", keyword: "apartments with infinity pool pimpri", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
     { slug: "luxury-flats-near-pcmc-metro-station", title: "Luxury Flats Near PCMC Metro Station Pimpri | Walk to Metro", h1: "Luxury Flats Near PCMC Metro Station", keyword: "luxury flats near pcmc metro station", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "PCMC Metro" },
     { slug: "kohinoor-the-arena-site-visit-and-brochure", title: "Kohinoor The Arena Site Visit Booking & Official Brochure Download", h1: "Kohinoor The Arena Site Visit & Brochure", keyword: "kohinoor the arena site visit", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
@@ -224,6 +174,82 @@ export function generatePSEOMatrix(): PSEOPageData[] {
       location: cp.location,
       category: "Master Real Estate Hub",
     });
+  }
+
+  // ── LAYER 3: Price-Range Segment Pages ────────────────────────────
+  const PRICE_RANGES = [
+    { slug: "flats-1-2-crore", label: "Flats Starting 1.2 Crore", price: "1.20 Cr", bhk: "2 BHK" },
+    { slug: "flats-under-1-5-crore", label: "Flats Under 1.5 Crore", price: "1.20 Cr", bhk: "2 BHK" },
+    { slug: "flats-under-2-crore", label: "Flats Under 2 Crore", price: "1.75 Cr", bhk: "3 BHK" },
+    { slug: "luxury-flats-above-2-crore", label: "Luxury Flats Above 2 Crore", price: "2.95 Cr", bhk: "4 BHK" },
+    { slug: "flats-1-5-crore", label: "Flats at 1.5 Crore", price: "1.75 Cr", bhk: "3 BHK" },
+    { slug: "flats-2-crore", label: "Flats at 2 Crore", price: "2.05 Cr", bhk: "3 BHK" },
+  ];
+
+  for (const pr of PRICE_RANGES) {
+    for (const loc of MICRO_MARKETS.slice(0, 25)) {
+      const locDisplay = capitalize(loc.replace(/-/g, ' '));
+      pages.push({
+        slug: `${pr.slug}-${loc}`,
+        title: `${pr.label} in ${locDisplay} PCMC | The Arena`,
+        h1: `${pr.label} in ${locDisplay}`,
+        description: `Find ${pr.label.toLowerCase()} in ${locDisplay}. The Arena offers premium ${pr.bhk} residences starting ₹${pr.price} in Pimpri Chinchwad's premier sports township near PCMC Metro.`,
+        keyword: `${pr.label.toLowerCase()} in ${loc.replace(/-/g, ' ')}`,
+        price: pr.price,
+        bhk: pr.bhk,
+        location: locDisplay,
+        category: pr.label,
+      });
+    }
+  }
+
+  // ── LAYER 2: BHK × Intent × Location ─────────────────────────────
+  for (const loc of MICRO_MARKETS) {
+    for (const bhk of BHK_CONFIGS) {
+      for (const intent of INTENTS) {
+        const slug = `${intent}-${bhk.val}-flats-${loc}`;
+        const locDisplay = capitalize(loc.replace(/-/g, ' '));
+        const intentDisplay = capitalize(intent.replace(/-/g, ' '));
+        const edge = COMPETITOR_CONTEXT[loc] || `A premium alternative to standard projects in ${locDisplay}.`;
+
+        pages.push({
+          slug,
+          title: `Buy ${intentDisplay} ${bhk.display} Flats in ${locDisplay} | The Arena`,
+          h1: `${intentDisplay} ${bhk.display} Flats in ${locDisplay}`,
+          description: `Looking for ${intentDisplay.toLowerCase()} ${bhk.display} flats in ${locDisplay}? The Arena offers premium ${bhk.display} homes starting ₹${bhk.price} with an 80,000 Sq.Ft. sports ecosystem by ARENA CLUB. ${edge}`,
+          keyword: `${intent.replace(/-/g, ' ')} ${bhk.display.toLowerCase()} flats in ${loc.replace(/-/g, ' ')}`,
+          price: bhk.price,
+          bhk: bhk.display,
+          location: locDisplay,
+          category: bhk.display,
+        });
+      }
+    }
+  }
+
+  // ── LAYER 1: Intent × PropertyType × Location ─────────────────────
+  for (const loc of MICRO_MARKETS) {
+    for (const intent of INTENTS) {
+      for (const ptype of PROPERTY_TYPES) {
+        const slug = `${intent}-${ptype}-${loc}`;
+        const locDisplay = capitalize(loc.replace(/-/g, ' '));
+        const intentDisplay = capitalize(intent.replace(/-/g, ' '));
+        const ptypeDisplay = capitalize(ptype.replace(/-/g, ' '));
+        const edge = COMPETITOR_CONTEXT[loc] || `Setting a new benchmark for luxury living in ${locDisplay}.`;
+
+        pages.push({
+          slug,
+          title: `${intentDisplay} ${ptypeDisplay} in ${locDisplay} | The Arena PCMC`,
+          h1: `${intentDisplay} ${ptypeDisplay} in ${locDisplay}`,
+          description: `Discover ${intentDisplay.toLowerCase()} ${ptypeDisplay.toLowerCase()} in ${locDisplay}. The Arena by Mahalaxmi & Kohinoor Group — 80,000 sq.ft. sports township with 2, 3 & 4 BHK luxury residences. ${edge}`,
+          keyword: `${intent.replace(/-/g, ' ')} ${ptype.replace(/-/g, ' ')} ${loc.replace(/-/g, ' ')}`,
+          price: "1.20 Cr",
+          bhk: "2, 3 & 4 BHK",
+          location: locDisplay,
+          category: ptypeDisplay,
+        });
+      }
+    }
   }
 
   // Deduplicate by slug

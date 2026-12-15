@@ -59,6 +59,21 @@ export type DomainConfig = {
 
 // ── Master Keyword Bank (Google, AI Search & Multilingual Search Compliance) ──
 const MASTER_SHARED_KEYWORDS = [
+  // 0. Exact-Match Primary Brand & Location Dominance ("The Arena Pimpri" & "Kohinoor The Arena Pimpri")
+  'The Arena Pimpri', 'The Arena Pimpri Pune', 'The Arena Pimpri Chinchwad', 'The Arena PCMC',
+  'The Arena Pune', 'The Arena Sports Township Pimpri', 'The Arena by Kohinoor', 'The Arena by Mahalaxmi',
+  'Kohinoor The Arena Pimpri', 'Kohinoor The Arena Pimpri Pune', 'Kohinoor The Arena Pimpri Chinchwad',
+  'Mahalaxmi The Arena Pimpri', 'Mahalaxmi The Arena Pimpri Pune', 'Mahalaxmi The Arena Pimpri Chinchwad',
+  'The Arena Pimpri price', 'The Arena Pimpri price list', 'The Arena Pimpri floor plan',
+  'The Arena Pimpri brochure', 'The Arena Pimpri location', 'The Arena Pimpri amenities',
+  'The Arena Pimpri reviews', 'The Arena Pimpri MahaRERA', 'The Arena Pimpri possession date',
+  'The Arena Pimpri 2 BHK', 'The Arena Pimpri 3 BHK', 'The Arena Pimpri 4 BHK',
+  'The Arena Pimpri sample flat', 'The Arena Pimpri site visit', 'The Arena Pimpri contact number',
+  'Kohinoor The Arena Pimpri price', 'Kohinoor The Arena Pimpri floor plan', 'Kohinoor The Arena Pimpri brochure',
+  'Kohinoor The Arena Pimpri reviews', 'Kohinoor The Arena Pimpri MahaRERA', 'Kohinoor The Arena Pimpri possession date',
+  'Kohinoor The Arena Pimpri contact number', 'Kohinoor The Arena Pimpri 2 BHK', 'Kohinoor The Arena Pimpri 3 BHK',
+  'Kohinoor The Arena Pimpri 4 BHK', 'Kohinoor The Arena Pimpri construction status',
+
   // 1. Core Project & Joint Venture Entities
   'Kohinoor The Arena', 'Mahalaxmi The Arena', 'Mahalaxmi Kohinoor The Arena', 'Kohinoor Mahalaxmi The Arena',
   'Kohinoor Mahalaxmi Arena Pimpri', 'Mahalaxmi Kohinoor Pimpri', 'Kohinoor Mahalaxmi Pimpri',
@@ -70,7 +85,7 @@ const MASTER_SHARED_KEYWORDS = [
   'Agarwal Sukhwani The Arena Pimpri', 'Agarwal Sukhwani Associates Pune', 'Agarwal Sukhwani residential projects',
   'Kohinoor Mahalaxmi 2 BHK', 'Kohinoor Mahalaxmi 3 BHK', 'Kohinoor Mahalaxmi 4 BHK',
   'Kohinoor Mahalaxmi project price', 'Kohinoor Mahalaxmi project location', 'Kohinoor Mahalaxmi project brochure',
-  'Kohinoor Mahalaxmi partnership', 'ILESEUM sports management Pune', 'ILESEUM sports ecosystem',
+  'Kohinoor Mahalaxmi partnership', 'ARENA CLUB sports management Pune', 'ARENA CLUB sports ecosystem',
 
   // 2. Life in Motion Legacy & Search Capture Signals
   'Life in Motion Pimpri', 'Life in Motion Pune', 'Life in Motion PCMC', 'Kohinoor Life in Motion',
@@ -80,7 +95,7 @@ const MASTER_SHARED_KEYWORDS = [
   'Life in Motion 2 BHK', 'Life in Motion 3 BHK', 'Life in Motion 4 BHK', 'Life in Motion price',
   'Life in Motion brochure', 'Life in Motion floor plan', 'Life in Motion location', 'Life in Motion amenities',
   'Life in Motion booking', 'Life in Motion site visit', 'Life in Motion Pimpri reviews',
-  'Life in Motion sports facilities', 'Life in Motion ILESEUM', 'Life in Motion Pimpri contact',
+  'Life in Motion sports facilities', 'Life in Motion ARENA CLUB', 'Life in Motion Pimpri contact',
   'Life in Motion new launch Pune', 'Life in Motion residential towers',
 
   // 3. Configurations (2 BHK, 3 BHK & 4 BHK)
@@ -182,7 +197,7 @@ const MASTER_SHARED_KEYWORDS = [
   'Is Kohinoor The Arena a sports township?', 'What is the price of Kohinoor The Arena?', 'What is the price of Mahalaxmi The Arena?',
   'What configurations are available at The Arena?', 'Is 2 BHK available in Kohinoor The Arena?',
   'Is 3 BHK available in Mahalaxmi The Arena?', 'What are the amenities in Kohinoor The Arena?',
-  'Does The Arena have a sports club?', 'What is ILESEUM Sports Management?', 'What is the total sports area of The Arena?',
+  'Does The Arena have a sports club?', 'What is ARENA CLUB?', 'What is the total sports area of The Arena?',
   'How many towers are there in The Arena?', 'How many floors does Kohinoor The Arena have?',
   'What is the location advantage of The Arena Pimpri?', 'How far is The Arena from PCMC Metro Station?',
   'Is Kohinoor The Arena MahaRERA registered?', 'What is the possession date of The Arena?',
@@ -224,8 +239,8 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     canonical: 'https://kohinoorthearena.in',
     sitemapUrl: 'https://kohinoorthearena.in/sitemap.xml',
     ogImage: 'https://kohinoorthearena.in/assets/images/hero.jpg',
-    title: 'Kohinoor The Arena Pimpri | Luxury 2, 3 & 4 BHK Residences',
-    description: 'Kohinoor The Arena Pimpri: Luxury 2, 3 & 4 BHK sports township in PCMC, Pune. 11 towers, 80,000 sq ft sports arena by ILESEUM. MahaRERA approved. Enquire now!',
+    title: 'Kohinoor The Arena Pimpri | The Arena Pimpri 2, 3 & 4 BHK',
+    description: 'Kohinoor The Arena Pimpri (The Arena Pimpri): Luxury 2, 3 & 4 BHK sports township in PCMC, Pune. 11 towers, 80,000 sq ft sports arena by ARENA CLUB. MahaRERA PR1261012602774.',
     keywords: [
       'Kohinoor The Arena',
       'Kohinoor The Arena Pimpri',
@@ -300,7 +315,7 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
       topPrice: '₹2.95 Cr',
       bhkOptions: '2, 3 & 4 BHK',
       possessionYear: '2027',
-      managedBy: 'ILESEUM Sports Management',
+      managedBy: 'ARENA CLUB',
     },
     schemaOrg: {
       websiteUrl: 'https://kohinoorthearena.in',
@@ -331,8 +346,8 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
     canonical: 'https://mahalaxmithearena.in',
     sitemapUrl: 'https://mahalaxmithearena.in/sitemap.xml',
     ogImage: 'https://mahalaxmithearena.in/assets/images/hero.jpg',
-    title: 'Mahalaxmi The Arena Pimpri | Luxury 2, 3 & 4 BHK Residences',
-    description: 'Mahalaxmi The Arena Pimpri: Luxury 2, 3 & 4 BHK sports township in PCMC, Pune. 11 towers, 80,000 sq ft sports arena by ILESEUM. MahaRERA approved. Enquire now!',
+    title: 'Mahalaxmi The Arena Pimpri | The Arena Pimpri 2, 3 & 4 BHK',
+    description: 'Mahalaxmi The Arena Pimpri (The Arena Pimpri): Luxury 2, 3 & 4 BHK sports township in PCMC, Pune. 11 towers, 80,000 sq ft sports arena by ARENA CLUB. MahaRERA PR1261012602774.',
     keywords: [
       'Mahalaxmi The Arena',
       'Mahalaxmi The Arena Pimpri',
@@ -407,7 +422,7 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
       topPrice: '₹2.95 Cr',
       bhkOptions: '2, 3 & 4 BHK',
       possessionYear: '2027',
-      managedBy: 'ILESEUM Sports Management',
+      managedBy: 'ARENA CLUB',
     },
     schemaOrg: {
       websiteUrl: 'https://mahalaxmithearena.in',

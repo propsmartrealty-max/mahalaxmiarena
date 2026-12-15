@@ -31,7 +31,7 @@ A MahaRERA-registered project is legally bound to deposit 70% of buyer payments 
 
 ## The Sports Township Advantage
 
-**Mahalaxmi The Arena** and **Kohinoor The Arena** represent a new category of investment: the **Sports Township**. Managed by ILESEUM — a professional sports infrastructure management company — the 80,000 sq. ft. sports ecosystem creates a natural premium for rentals and resale. IT professionals and young executives actively seek residences with world-class sports amenities, ensuring sustained rental demand.
+**Mahalaxmi The Arena** and **Kohinoor The Arena** represent a new category of investment: the **Sports Township**. Managed by ARENA CLUB — a professional sports infrastructure management team — the 80,000 sq. ft. sports ecosystem creates a natural premium for rentals and resale. IT professionals and young executives actively seek residences with world-class sports amenities, ensuring sustained rental demand.
 
 ## Our Recommendation
 

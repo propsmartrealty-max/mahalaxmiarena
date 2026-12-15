@@ -126,7 +126,7 @@ export default function Booking() {
             <ul className="booking-features">
               <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Priority site visit & master plan physical walkthrough</span></li>
               <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Exclusive pre-launch inventory & customized payment schedule</span></li>
-              <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Complimentary Ileseum Sports Club membership guidance</span></li>
+              <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Complimentary ARENA CLUB sports membership guidance</span></li>
               <li><i className="ri-checkbox-circle-fill" aria-hidden="true"></i> <span>Dedicated Senior Sales Director consultation</span></li>
             </ul>
           </div>

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pageUrl = `${cfg.canonical}/${p.slug}`;
 
   return {
-    title: data.title,
+    title: { absolute: data.title },
     description: data.description,
     keywords: [
       data.keyword,
@@ -130,58 +130,25 @@ export default async function PSEOPage({ params }: Props) {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": cfg.canonical },
-        { "@type": "ListItem", "position": 2, "name": cfg.arenaName, "item": `${cfg.canonical}${cfg.primarySlug}` },
+        { "@type": "ListItem", "position": 2, "name": "The Arena Pimpri", "item": `${cfg.canonical}/the-arena-pimpri` },
         { "@type": "ListItem", "position": 3, "name": data.h1, "item": pageUrl },
       ]
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "RealEstateAgent",
-      "name": cfg.brand,
-      "url": cfg.canonical,
-      "description": `${cfg.brand} — Developer of ${cfg.arenaName}. ${data.bhk} luxury residences in ${data.location}, Pune.`,
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": cfg.address.street,
-        "addressLocality": cfg.address.locality,
-        "addressRegion": cfg.address.region,
-        "postalCode": cfg.address.postalCode,
-        "addressCountry": cfg.address.country
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": `What is the starting price for ${data.bhk} in ${data.location}?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `The starting price for premium ${data.bhk} luxury residences in ${data.location} at The Arena is ₹${data.price}.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `What are the key amenities at ${cfg.arenaName}?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `The Arena features a massive 80,000 Sq.Ft. sports and wellness ecosystem managed by ILESEUM, including olympic-length swimming pools, professional indoor courts, and dedicated health club facilities.`
-          }
-        },
-        {
-          "@type": "Question",
-          "name": `Is the project in ${data.location} MahaRERA registered?`,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": `Yes, ${cfg.arenaName} is fully MahaRERA registered, developed as a joint venture between Mahalaxmi Group and Kohinoor Group.`
-          }
-        }
-      ]
-    }
   ];
 
-  const locSlug = p.slug.split('-').pop() || 'pimpri';
+  const rawTail = p.slug.split('-').pop() || 'pimpri';
+  const knownLocs = new Set([
+    'pimpri', 'chinchwad', 'akurdi', 'nigdi', 'pradhikaran', 'ravet', 'punawale',
+    'tathawade', 'wakad', 'moshi', 'dudulgaon', 'talawade', 'thergaon', 'sangvi',
+    'bhosari', 'charholi', 'mamurdi', 'pcmc', 'hinjewadi', 'baner', 'balewadi',
+    'aundh', 'pashan', 'sus', 'bavdhan', 'kiwale', 'marunji', 'nerhe', 'kasarsai',
+    'chakan', 'talegaon', 'shirgaon', 'gahunje', 'kalewadi', 'chikhali', 'nehrunagar',
+    'vallabhnagar', 'kasarwadi', 'dapodi', 'bopkhel', 'dighi', 'alandi', 'markal',
+    'hadapsar', 'kharadi', 'magarpatta', 'undri', 'kondhwa', 'wanowrie', 'bibwewadi',
+    'warje', 'kothrud', 'deccan', 'erandwane',
+  ]);
+  const locSlug = knownLocs.has(rawTail) ? rawTail : 'pimpri';
+  const locLinkLabel = locSlug === 'pimpri' ? 'Pimpri' : data.location;
   const currentDate = new Date();
   const formattedDate = currentDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -198,28 +165,66 @@ export default async function PSEOPage({ params }: Props) {
             {/* ── Phase 7: LSI Content Saturation ── */}
             <div className="seo-content-block" style={{ marginBottom: '3rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.8, fontSize: '0.95rem' }}>
               <p style={{ marginBottom: '1rem' }}>
-                Discover premium living with <strong style={{ color: '#fff' }}>{cfg.arenaName} by {cfg.brand}</strong>. Our exclusive offering of {data.bhk} luxury residences in {data.location} provides unparalleled access to world-class sports and wellness amenities. 
-                Whether you are looking for ready-to-move-in flats near PCMC Metro Station or seeking the ultimate investment property near Hinjewadi IT Park, this MahaRERA registered project delivers the pinnacle of luxury.
+                Discover <strong style={{ color: '#fff' }}>The Arena Pimpri</strong> (<strong style={{ color: '#fff' }}>Kohinoor The Arena Pimpri</strong> &amp; <strong style={{ color: '#fff' }}>Mahalaxmi The Arena Pimpri</strong>). Our exclusive offering of {data.bhk} luxury residences in {data.location} provides unparalleled access to world-class sports and wellness amenities. 
+                Whether you are looking for luxury flats near PCMC Metro Station (2.4 km) or seeking a high-yield investment property near Kohinoor World Towers (2 km) and Hinjewadi IT Park, this MahaRERA registered project ({cfg.mahaRera}) delivers the pinnacle of luxury.
               </p>
-              <p>
-                Experience <em>&quot;The Arena&quot;</em> in {data.location} with an expansive 80,000 Sq.Ft. sports ecosystem managed by ILESEUM. Starting at just {data.price}, these smart homes are meticulously designed for maximum natural light and cross ventilation.
+              <p style={{ marginBottom: '1.5rem' }}>
+                Experience <em>&quot;The Arena Pimpri&quot;</em> in {data.location} with an expansive 80,000 Sq.Ft. sports ecosystem managed by ARENA CLUB across 11 high-rise 34-storey towers. Starting at ₹{data.price}, these smart homes are meticulously designed for maximum natural light and cross ventilation.
               </p>
+
+              {/* Structured Quick-Facts Table for Google Featured Snippets */}
+              <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem', border: '1px solid rgba(255,255,255,0.1)' }}>
+                  <thead>
+                    <tr style={{ background: 'rgba(223,254,0,0.08)', color: 'var(--neon-lime)', textAlign: 'left' }}>
+                      <th style={{ padding: '0.75rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>Project Parameter</th>
+                      <th style={{ padding: '0.75rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>The Arena Pimpri Specification</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style={{ padding: '0.65rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.06)', color: '#fff' }}>Project &amp; Developers</td>
+                      <td style={{ padding: '0.65rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>The Arena Pimpri — Kohinoor Group &amp; Mahalaxmi Group JV</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '0.65rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.06)', color: '#fff' }}>Configuration &amp; Starting Price</td>
+                      <td style={{ padding: '0.65rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>{data.bhk} Luxury Residences — Starting ₹{data.price}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '0.65rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.06)', color: '#fff' }}>Sports Ecosystem</td>
+                      <td style={{ padding: '0.65rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>80,000 Sq.Ft. Managed by ARENA CLUB</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '0.65rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.06)', color: '#fff' }}>MahaRERA Registration</td>
+                      <td style={{ padding: '0.65rem 1rem', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>{cfg.mahaRera}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '0.65rem 1rem', color: '#fff' }}>Key Connectivity</td>
+                      <td style={{ padding: '0.65rem 1rem' }}>2.4 km PCMC Metro | 2 km Kohinoor World Towers | 15 mins Hinjewadi IT Park</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
               <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', marginTop: '1rem' }}>
                 <i className="ri-time-line"></i> Last updated: <time dateTime={currentDate.toISOString()}>{formattedDate}</time> — Pricing and availability are subject to change.
               </p>
             </div>
 
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '1.5rem', color: 'var(--neon-lime)' }}>Explore More in {data.location}</h3>
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '1.5rem', color: 'var(--neon-lime)' }}>Explore More at The Arena Pimpri &amp; {locLinkLabel}</h3>
             
-            {/* ── Phase 7: Semantic Silo Mesh Networking ── */}
+            {/* ── Phase 7: Semantic Silo Mesh Networking (100% Valid 200 OK Links) ── */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-              <a href={`/premium-2-bhk-flats-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Premium 2 BHK in {data.location}</a>
-              <a href={`/luxury-3-bhk-flats-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Luxury 3 BHK in {data.location}</a>
-              <a href={`/best-real-estate-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Best Real Estate in {data.location}</a>
-              <a href={`/new-projects-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>New Projects in {data.location}</a>
-              <a href={`/investment-property-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Investment Property in {data.location}</a>
-              {/* Deep Cross-Silo Link */}
-              <a href={`/2-bhk-flats-in-pimpri-chinchwad`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', border: '1px dashed rgba(223, 254, 0, 0.3)' }}>Compare with Pimpri Chinchwad</a>
+              <Link href="/the-arena-pimpri" className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem', border: '1px solid rgba(223, 254, 0, 0.4)' }}>The Arena Pimpri</Link>
+              <Link href="/kohinoor-the-arena-pimpri" className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Kohinoor The Arena Pimpri</Link>
+              <Link href="/mahalaxmi-the-arena-pimpri" className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Mahalaxmi The Arena Pimpri</Link>
+              <Link href="/the-arena-pimpri/price" className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>The Arena Pimpri Price</Link>
+              <Link href="/kohinoor-the-arena-pimpri/floor-plan" className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Kohinoor The Arena Floor Plan</Link>
+              <Link href={`/premium-2-bhk-flats-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Premium 2 BHK in {locLinkLabel}</Link>
+              <Link href={`/luxury-3-bhk-flats-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Luxury 3 BHK in {locLinkLabel}</Link>
+              <Link href={`/best-real-estate-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Best Real Estate in {locLinkLabel}</Link>
+              <Link href={`/new-projects-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>New Projects in {locLinkLabel}</Link>
+              <Link href={`/investment-property-${locSlug}`} className="btn btn-glass" style={{ fontSize: '0.8rem', padding: '0.5rem 1rem' }}>Investment Property in {locLinkLabel}</Link>
             </div>
             
             {/* SEO Breadcrumbs */}

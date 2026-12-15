@@ -16,7 +16,7 @@ export const ARENA_DATA = {
       { name: "Agarwal Sukhwani Associates", role: "Joint Venture Partner", experience: "Trusted Real Estate Pioneers" }
     ],
     sportsPartner: {
-      name: "ILESEUM Sports Management",
+      name: "ARENA CLUB Management",
       role: "Operating System & Club Partner",
       clubsManaged: "126+ Clubs Managed Across India",
       description: "Professional operations, trained coaches, safety, seamless upkeep, and structured leagues & batches."
@@ -74,10 +74,10 @@ export const ARENA_DATA = {
       {
         id: "management",
         name: "MANAGEMENT",
-        tag: "Ileseum Sports Management",
+        tag: "ARENA CLUB Management",
         icon: "ri-shield-user-line",
         shortDesc: "Professional operations, safety, upkeep, and scheduling across all sports arenas.",
-        fullDesc: "Managed by Ileseum Sports Management with experience across 126+ clubs. Ensuring consistency, reliability, professional upkeep, certified safety standards, and effortless court reservations.",
+        fullDesc: "Managed by ARENA CLUB with experience across 126+ clubs. Ensuring consistency, reliability, professional upkeep, certified safety standards, and effortless court reservations.",
         features: [
           "Professional Club Managers On-Site",
           "Daily Upkeep & Hygienic Facility Maintenance",
@@ -167,7 +167,7 @@ export const ARENA_DATA = {
       id: "community",
       persona: "THE COMMUNITY SEEKER",
       tagline: "Where everyday moments bring people together, naturally.",
-      description: "A way of living where connections form through shared rhythm. Meet like-minded neighbors over weekend pickleball tournaments, evening coffee at the Ileseum Club lounge, or cultural celebrations at the Amphitheatre.",
+      description: "A way of living where connections form through shared rhythm. Meet like-minded neighbors over weekend pickleball tournaments, evening coffee at the ARENA CLUB lounge, or cultural celebrations at the Amphitheatre.",
       icon: "ri-group-line",
       recommendedActivities: ["Pickleball & Padel Doubles", "Sports Bar & Cafe Lounges", "Amphitheatre & Lawn", "Indoor Games Lounge"]
     }
@@ -203,7 +203,7 @@ export const ARENA_DATA = {
         ]
       },
       {
-        category: "Club ILESEUM Indoor Ecosystem",
+        category: "ARENA CLUB Indoor Ecosystem",
         icon: "ri-trophy-line",
         items: [
           "Expansive Gym Floor (1,787 Sq. Ft.)",

@@ -1,10 +1,17 @@
 "use client";
+import { useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
+
+const emptySubscribe = () => () => {};
 
 export default function FloatingWhatsApp() {
   const pathname = usePathname();
-  
-  const isKohinoor = typeof window !== 'undefined' && window.location.hostname.includes('kohinoor');
+  const isKohinoor = useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.hostname.includes('kohinoor'),
+    () => false
+  );
+
   const brandName = isKohinoor ? 'Kohinoor The Arena' : 'Mahalaxmi The Arena';
 
   let message = `Hi, I am interested in ${brandName}. Could you please share more details?`;

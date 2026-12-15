@@ -15,7 +15,7 @@ export default function Gallery() {
         <div className="gallery-filter-bar">
           <button className="gallery-btn active" data-filter="all">All Sanctuaries</button>
           <button className="gallery-btn" data-filter="architecture">Towers & Facade</button>
-          <button className="gallery-btn" data-filter="sports">Club Ileseum & Sports</button>
+          <button className="gallery-btn" data-filter="sports">ARENA CLUB & Sports</button>
           <button className="gallery-btn" data-filter="forest">Zen & Forest Sanctuaries</button>
           <button className="gallery-btn" data-filter="interiors">Luxury Interiors</button>
         </div>
@@ -56,10 +56,10 @@ export default function Gallery() {
               <h3>Landscaped Jogging Track & Tree Grove</h3>
             </div>
           </div>
-          <div className="gallery-item" data-category="sports" data-src="assets/images/sports_club.jpg" data-title="Club Ileseum Elevated Infinity Swimming Pool & Sports Courts" data-reveal data-delay="6">
-            <Image src="/assets/images/sports_club.jpg" alt="Mahalaxmi The Arena Pimpri - Club Ileseum Elevated Infinity Swimming Pool & Sports Courts" width={800} height={600} style={{ width: '100%', height: 'auto' }} />
+          <div className="gallery-item" data-category="sports" data-src="assets/images/sports_club.jpg" data-title="ARENA CLUB Elevated Infinity Swimming Pool & Sports Courts" data-reveal data-delay="6">
+            <Image src="/assets/images/sports_club.jpg" alt="Mahalaxmi The Arena Pimpri - ARENA CLUB Elevated Infinity Swimming Pool & Sports Courts" width={800} height={600} style={{ width: '100%', height: 'auto' }} />
             <div className="gallery-caption">
-              <span className="gallery-tag">Club Ileseum</span>
+              <span className="gallery-tag">ARENA CLUB</span>
               <h3>Elevated Infinity Pool & Sports Courts</h3>
             </div>
           </div>

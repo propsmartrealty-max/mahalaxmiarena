@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     question: "What is Kohinoor The Arena and Mahalaxmi The Arena?",
-    answer: "Kohinoor The Arena and Mahalaxmi The Arena represent PCMC's premier sports township development. Spanning 11 luxury high-rise towers rising up to 34 storeys, it features an 80,000 Sq.Ft. active athletic ecosystem managed by ILESEUM Sports Management."
+    answer: "Kohinoor The Arena and Mahalaxmi The Arena represent PCMC's premier sports township development. Spanning 11 luxury high-rise towers rising up to 34 storeys, it features an 80,000 Sq.Ft. active athletic ecosystem managed by ARENA CLUB."
   },
   {
     question: "Who is developing Kohinoor The Arena?",
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     question: "Is Kohinoor The Arena a sports township?",
-    answer: "Yes. The Arena is PCMC's first dedicated sports township featuring an 80,000 Sq.Ft. athletic ecosystem operated professionally by ILESEUM Sports. It includes a cricket ground with practice nets, FIFA football turf, tennis court, padel court, pickleball court, basketball court, Olympic-length infinity swimming pool, 1,787 sq.ft. cardio gymnasium, jogging track, and certified youth academies."
+    answer: "Yes. The Arena is PCMC's first dedicated sports township featuring an 80,000 Sq.Ft. athletic ecosystem operated professionally by ARENA CLUB. It includes a cricket ground with practice nets, FIFA football turf, tennis court, padel court, pickleball court, basketball court, Olympic-length infinity swimming pool, 1,787 sq.ft. cardio gymnasium, jogging track, and certified youth academies."
   },
   {
     question: "What is the price of 2 BHK, 3 BHK & 4 BHK at Kohinoor The Arena?",
@@ -31,8 +31,8 @@ const faqs = [
     answer: "The Arena enjoys prime PCMC connectivity: just 2.4 km from PCMC Metro Station (5-minute drive), under 5 minutes from Finolex Chowk, 2 km from Kohinoor World Towers (KWT Phase 2 commercial hub), 2.8 km from Pimpri Railway Station, and under 15 minutes to Hinjewadi IT Park via NH-48."
   },
   {
-    question: "What is ILESEUM Sports Management and Club Ileseum?",
-    answer: "ILESEUM Sports Management operates 126+ sports clubs pan-India. At Club Ileseum, they provide certified professional coaches, structured sports academies for children, biometric fitness programs, and resident competitive tournaments across football, tennis, cricket, and swimming."
+    question: "What is ARENA CLUB?",
+    answer: "ARENA CLUB brings professional sports management experience across 126+ sports clubs pan-India. At ARENA CLUB, residents get certified professional coaches, structured sports academies for children, biometric fitness programs, and organized competitive tournaments across football, tennis, cricket, and swimming."
   },
   {
     question: "How many towers and floors does Kohinoor The Arena have?",

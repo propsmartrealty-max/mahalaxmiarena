@@ -34,7 +34,7 @@ export default function Ecosystem() {
             onClick={() => setActivePillar("management")}
           >
             <i className="ri-shield-user-line" aria-hidden="true"></i> <span>2. MANAGEMENT</span>{" "}
-            (ILESEUM)
+            (ARENA CLUB)
           </button>
           <button
             className={`os-tab-btn ${activePillar === "programs" ? "active" : ""}`}
@@ -126,14 +126,14 @@ export default function Ecosystem() {
           <div className="os-pillar-content active" id="pillar-management">
             <div className="pillar-text-box">
               <div className="pillar-number">
-                PILLAR 02 // ILESEUM SPORTS MANAGEMENT
+                PILLAR 02 // ARENA CLUB MANAGEMENT
               </div>
               <h3 className="pillar-title">
                 Professional Operations Across 126+ Premier Clubs
               </h3>
               <p className="pillar-desc">
                 An amenity plan is static; an operating system is actively
-                managed. We have partnered with <strong>ILESEUM Sports Management</strong>{" "}
+                managed. We have partnered with <strong>ARENA CLUB</strong>{" "}
                 &mdash; India&rsquo;s premier club operator with experience across 126+ clubs
                 &mdash; to ensure world-class consistency, safety, and upkeep.
               </p>
@@ -168,7 +168,7 @@ export default function Ecosystem() {
               <div className="pillar-media-overlay">
                 <div className="partner-badge-box">
                   <h5>
-                    <i className="ri-award-fill" aria-hidden="true"></i> Operated by Ileseum Sports Management
+                    <i className="ri-award-fill" aria-hidden="true"></i> Operated by ARENA CLUB Management
                   </h5>
                   <p>
                     A professional partner bringing The Arena athletic vision into everyday

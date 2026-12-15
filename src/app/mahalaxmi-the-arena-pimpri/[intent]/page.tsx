@@ -19,20 +19,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogTitle = encodeURIComponent(`Mahalaxmi The Arena Pimpri — ${intentStr}`);
   const ogSub   = encodeURIComponent('Luxury 2, 3 & 4 BHK | Pimpri, Pune');
   const ogUrl   = `${cfg.canonical}/api/og?title=${ogTitle}&sub=${ogSub}&brand=${encodeURIComponent(cfg.brand)}`;
+  const intentTitle = intentStr.replace(/\b\w/g, (c) => c.toUpperCase());
+  const title = `Mahalaxmi The Arena Pimpri ${intentTitle} | The Arena PCMC`;
+  const description = `Mahalaxmi The Arena Pimpri ${intentStr} — Luxury 2, 3 & 4 BHK flats starting ₹1.20 Cr with 80,000 sq.ft. ARENA CLUB sports arena near PCMC Metro. MahaRERA ${cfg.mahaRera}.`;
   return {
-    title: `Mahalaxmi The Arena Pimpri ${intentStr}`,
-    description: `Mahalaxmi The Arena Pimpri ${intentStr}. Luxury residences in PCMC.`,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `${cfg.canonical}/mahalaxmi-the-arena-pimpri/${p.intent}` },
     openGraph: {
-      title: `Mahalaxmi The Arena Pimpri — ${intentStr}`,
-      description: `Mahalaxmi The Arena Pimpri ${intentStr}. Luxury residences in PCMC.`,
-      images: [{ url: ogUrl, width: 1200, height: 630, alt: `Mahalaxmi The Arena Pimpri ${intentStr}` }],
+      title,
+      description,
+      images: [{ url: ogUrl, width: 1200, height: 630, alt: `Mahalaxmi The Arena Pimpri ${intentTitle}` }],
       type: 'website',
       locale: 'en_IN',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Mahalaxmi The Arena Pimpri — ${intentStr}`,
+      title,
+      description,
       images: [ogUrl],
     },
   };

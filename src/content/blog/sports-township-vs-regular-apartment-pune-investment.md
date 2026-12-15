@@ -4,13 +4,13 @@ date: 2026-08-14
 description: Detailed comparison of sports township residences vs regular apartments in Pune. Covers rental yield, resale value, tenant quality, and lifestyle premium for real estate investors.
 ---
 
-A new category of real estate has emerged in Pune's premium residential market — the **Sports Township**. Led by ILESEUM-managed developments like **The Arena** in Pimpri, these projects are redefining what premium residential real estate means. The central question for investors is: does the sports infrastructure premium translate to measurable financial returns?
+A new category of real estate has emerged in Pune's premium residential market — the **Sports Township**. Led by ARENA CLUB-managed developments like **The Arena** in Pimpri, these projects are redefining what premium residential real estate means. The central question for investors is: does the sports infrastructure premium translate to measurable financial returns?
 
 ## What Makes a Sports Township Different?
 
 A conventional gated community offers a swimming pool, a gym, and perhaps a badminton court. This is now table stakes — every project from ₹60 Lakhs upward offers this.
 
-A **Sports Township** is a fundamentally different asset class. The Arena's 80,000 Sq.Ft. sports ecosystem — managed professionally by ILESEUM Sports Management — includes:
+A **Sports Township** is a fundamentally different asset class. The Arena's 80,000 Sq.Ft. sports ecosystem — managed professionally by ARENA CLUB — includes:
 - Full cricket ground with practice nets
 - Professional tennis academy
 - Olympic-standard swimming pool
@@ -18,7 +18,7 @@ A **Sports Township** is a fundamentally different asset class. The Arena's 80,0
 - A fully equipped sports performance centre
 - Child development and youth sports programmes
 
-The difference isn't just square footage. It's the **managed operations model**. ILESEUM operates the sports infrastructure as a professional facility — with coaches, scheduling systems, and performance tracking — rather than as passive common area. This means residents get genuine value, not window-dressing.
+The difference isn't just square footage. It's the **managed operations model**. ARENA CLUB operates the sports infrastructure as a professional facility — with coaches, scheduling systems, and performance tracking — rather than as passive common area. This means residents get genuine value, not window-dressing.
 
 ## Rental Premium — The Numbers
 
@@ -47,4 +47,4 @@ For a ₹1.75 Crore 3 BHK investment, this projects to **₹2.80-3.00 Crore** at
 
 **For investors:** The rental premium, lower vacancy, and superior capital appreciation make a sports township the highest risk-adjusted real estate investment in PCMC's current market.
 
-**The Arena** by Mahalaxmi Group & Kohinoor Group is currently Pune's only professionally managed ILESEUM sports township. Book a site visit to experience the difference firsthand.
+**The Arena** by Mahalaxmi Group & Kohinoor Group is currently Pune's only professionally managed ARENA CLUB sports township. Book a site visit to experience the difference firsthand.

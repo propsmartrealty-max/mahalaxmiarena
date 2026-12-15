@@ -41,7 +41,7 @@ export default function Footer({
             </div>
           </Link>
           <p className="footer-bio">
-            A Joint Venture development by Mahalaxmi Group, Kohinoor Group (A Glorious Real Estate Enterprise), and Agarwal Sukhwani Associates. Operated by ILESEUM Sports Management across an 80,000 Sq. Ft. active ecosystem.
+            A Joint Venture development by Mahalaxmi Group, Kohinoor Group (A Glorious Real Estate Enterprise), and Agarwal Sukhwani Associates. Operated by ARENA CLUB across an 80,000 Sq. Ft. active ecosystem.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default function Footer({
           <h3>The 5 Pillars</h3>
           <div className="footer-links">
             <button className="footer-anchor-btn" onClick={() => scrollTo('operating-system')}>1. Space (80,000 Sq.Ft.)</button>
-            <button className="footer-anchor-btn" onClick={() => scrollTo('operating-system')}>2. Management (Ileseum)</button>
+            <button className="footer-anchor-btn" onClick={() => scrollTo('operating-system')}>2. Management (ARENA CLUB)</button>
             <button className="footer-anchor-btn" onClick={() => scrollTo('operating-system')}>3. Programs (Coaching)</button>
             <button className="footer-anchor-btn" onClick={() => scrollTo('operating-system')}>4. Partnerships (Global)</button>
             <button className="footer-anchor-btn" onClick={() => scrollTo('operating-system')}>5. Progression (Tracking)</button>
@@ -60,9 +60,10 @@ export default function Footer({
           <h3>Residences</h3>
           <ul className="footer-links">
             <li><Link href="/">Home</Link></li>
+            <li><Link href="/the-arena-pimpri">The Arena Pimpri</Link></li>
             <li><Link href={primarySlug}>Kohinoor The Arena</Link></li>
             <li><Link href={coDevSlug}>Mahalaxmi The Arena</Link></li>
-            <li><button className="footer-anchor-btn" onClick={() => scrollTo('residences')}>Residences</button></li>
+            <li><button className="footer-anchor-btn" onClick={() => scrollTo('residences')}>Floor Plans &amp; Pricing</button></li>
             <li><button className="footer-anchor-btn" onClick={() => scrollTo('specifications')}>Salient Specifications</button></li>
           </ul>
         </div>
@@ -112,7 +113,7 @@ export default function Footer({
           <span className="seo-link">1,787 sq.ft. gym Pimpri</span> &bull;
           <span className="seo-link">Japanese forest bathing garden</span> &bull;
           <span className="seo-link">Apartments with badminton &amp; squash courts</span> &bull;
-          <span className="seo-link">Club Ileseum Sports Management</span> &bull;
+          <span className="seo-link">ARENA CLUB Sports Management</span> &bull;
           {/* Transit & Key PCMC Nodes */}
           <span className="seo-link">Flats near PCMC Metro Station</span> &bull;
           <span className="seo-link">Flats near Pimpri Metro Station</span> &bull;

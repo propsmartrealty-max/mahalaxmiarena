@@ -19,20 +19,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogTitle = encodeURIComponent(`Kohinoor The Arena Pimpri — ${intentStr}`);
   const ogSub   = encodeURIComponent('Luxury 2, 3 & 4 BHK | Pimpri Chinchwad, Pune');
   const ogUrl   = `${cfg.canonical}/api/og?title=${ogTitle}&sub=${ogSub}&brand=${encodeURIComponent(cfg.brand)}`;
+  const intentTitle = intentStr.replace(/\b\w/g, (c) => c.toUpperCase());
+  const title = `Kohinoor The Arena Pimpri ${intentTitle} | The Arena PCMC`;
+  const description = `Kohinoor The Arena Pimpri ${intentStr} — Luxury 2, 3 & 4 BHK flats starting ₹1.20 Cr with 80,000 sq.ft. ARENA CLUB sports arena near PCMC Metro. MahaRERA ${cfg.mahaRera}.`;
   return {
-    title: `Kohinoor The Arena Pimpri ${intentStr}`,
-    description: `Kohinoor The Arena Pimpri ${intentStr}. Discover luxury living in PCMC.`,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `${cfg.canonical}/kohinoor-the-arena-pimpri/${p.intent}` },
     openGraph: {
-      title: `Kohinoor The Arena Pimpri — ${intentStr}`,
-      description: `Kohinoor The Arena Pimpri ${intentStr}. Discover luxury living in PCMC.`,
-      images: [{ url: ogUrl, width: 1200, height: 630, alt: `Kohinoor The Arena Pimpri ${intentStr}` }],
+      title,
+      description,
+      images: [{ url: ogUrl, width: 1200, height: 630, alt: `Kohinoor The Arena Pimpri ${intentTitle}` }],
       type: 'website',
       locale: 'en_IN',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Kohinoor The Arena Pimpri — ${intentStr}`,
+      title,
+      description,
       images: [ogUrl],
     },
   };

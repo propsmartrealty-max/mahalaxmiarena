@@ -99,7 +99,7 @@ export default function Rhythms() {
               <h3>THE COMMUNITY SEEKER</h3>
               <div className="tagline">Where everyday moments bring people together, naturally.</div>
               <p className="desc">
-                A way of living where connections form through shared rhythm. Meet like-minded neighbors over weekend pickleball tournaments, evening coffee at the Ileseum Club lounge, or cultural celebrations at the Amphitheatre.
+                A way of living where connections form through shared rhythm. Meet like-minded neighbors over weekend pickleball tournaments, evening coffee at the ARENA CLUB lounge, or cultural celebrations at the Amphitheatre.
               </p>
             </div>
             <div>

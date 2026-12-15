@@ -16,7 +16,7 @@ Furthermore, the arterial road networks—including the old Mumbai-Pune Highway,
 
 The demands of the modern homebuyer have evolved post-pandemic. Buyers are no longer satisfied with just four walls and a standalone gymnasium. They demand an integrated lifestyle.
 
-Enter the concept of the **Sports Township**. Developments like *The Arena* by Mahalaxmi Group and Kohinoor Group are pioneering this trend in Pimpri. By integrating an astonishing 80,000 Sq.Ft. of active sports ecosystem—managed by professional bodies like ILESEUM—these projects offer a lifestyle previously reserved for elite country clubs.
+Enter the concept of the **Sports Township**. Developments like *The Arena* by Mahalaxmi Group and Kohinoor Group are pioneering this trend in Pimpri. By integrating an astonishing 80,000 Sq.Ft. of active sports ecosystem—managed by professional bodies like ARENA CLUB—these projects offer a lifestyle previously reserved for elite country clubs.
 
 ### Key Benefits of a Sports Township:
 1. **Health and Wellness at your Doorstep**: Professional-grade courts, Olympic-length pools, and dedicated wellness zones.

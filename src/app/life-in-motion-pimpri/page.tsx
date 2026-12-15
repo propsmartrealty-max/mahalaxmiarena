@@ -76,7 +76,7 @@ export default async function Page() {
               <div style={{ background: 'rgba(255,255,255,0.02)', padding: '2rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
                 <h3 style={{ fontSize: '1.25rem', color: '#fff', marginBottom: '1rem' }}><i className="ri-run-line" style={{ color: 'var(--neon-lime)', marginRight: '8px' }}></i>The Active Ecosystem</h3>
                 <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.95rem', lineHeight: '1.7' }}>
-                  What makes <strong>The Arena Pimpri</strong> truly special is its 80,000 Sq.Ft. sports and wellness arena, professionally managed by ILESEUM to keep your family active, healthy, and engaged.
+                  What makes <strong>The Arena Pimpri</strong> truly special is its 80,000 Sq.Ft. sports and wellness arena, professionally managed by ARENA CLUB to keep your family active, healthy, and engaged.
                 </p>
               </div>
               <div style={{ background: 'rgba(255,255,255,0.02)', padding: '2rem', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>

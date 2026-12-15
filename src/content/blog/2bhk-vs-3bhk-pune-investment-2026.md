@@ -39,4 +39,4 @@ Given current market conditions in PCMC and the Hinjewadi IT corridor, our analy
 - **Established investor, 5+ year horizon:** → **3 BHK at ₹1.75 Crore**
 - **NRI investor seeking rental yield + appreciation:** → **3 BHK** (higher ticket, lower management headache, longer leases)
 
-Both configurations are available at **Mahalaxmi The Arena** and **Kohinoor The Arena** — Pune's first ILESEUM-managed sports township in Pimpri.
+Both configurations are available at **Mahalaxmi The Arena** and **Kohinoor The Arena** — Pune's first ARENA CLUB-managed sports township in Pimpri.

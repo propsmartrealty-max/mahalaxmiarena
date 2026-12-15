@@ -46,7 +46,7 @@ export default function Hero({ h1, keyword }: { h1?: string, keyword?: string })
         )}
 
         <p className="hero-subtitle">
-          Discover PCMC&apos;s premier active sports township near Finolex Chowk &amp; PCMC Metro. Luxury 2, 3 &amp; 4 BHK apartments across 11 high-rise towers with an 80,000 Sq. Ft. athletic ecosystem managed by ILESEUM. MahaRERA PR1261012602774.
+          Discover PCMC&apos;s premier active sports township near Finolex Chowk &amp; PCMC Metro. Luxury 2, 3 &amp; 4 BHK apartments across 11 high-rise towers with an 80,000 Sq. Ft. athletic ecosystem managed by ARENA CLUB. MahaRERA PR1261012602774.
         </p>
 
         <div className="hero-buttons">
@@ -105,7 +105,7 @@ export default function Hero({ h1, keyword }: { h1?: string, keyword?: string })
             </div>
             <div className="stat-content">
               <div className="stat-number">
-                <span>ILESEUM</span>
+                <span>ARENA CLUB</span>
               </div>
               <p>Sports Management</p>
             </div>

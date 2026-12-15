@@ -29,10 +29,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/life-in-motion-pimpri`,
+      url: `${baseUrl}/the-arena-pimpri`,
       lastModified: buildDate,
       changeFrequency: 'daily',
-      priority: 0.95,
+      priority: 0.98,
     },
     {
       url: `${baseUrl}/kohinoor-the-arena-pimpri`,
@@ -42,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/mahalaxmi-the-arena-pimpri`,
+      lastModified: buildDate,
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/life-in-motion-pimpri`,
       lastModified: buildDate,
       changeFrequency: 'daily',
       priority: 0.95,
@@ -84,7 +90,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // ── 2. Blog Posts ──
+  // ── 2. High-Intent Commercial Pillar Modifiers ──
+  const pillarBases = ['the-arena-pimpri', 'kohinoor-the-arena-pimpri', 'mahalaxmi-the-arena-pimpri'];
+  const pillarIntents = [
+    'price', 'price-list', 'floor-plan', 'brochure', 'reviews', 'location',
+    'amenities', '2-bhk', '3-bhk', '4-bhk', 'maharera', 'possession-date',
+    'contact', 'sample-flat', 'site-visit', 'sports-township', 'construction-status',
+    'payment-plan', 'booking',
+  ];
+  const pillarIntentRoutes: MetadataRoute.Sitemap = pillarBases.flatMap((base) =>
+    pillarIntents.map((intent) => ({
+      url: `${baseUrl}/${base}/${intent}`,
+      lastModified: buildDate,
+      changeFrequency: 'daily' as const,
+      priority: 0.90,
+    }))
+  );
+
+  // ── 3. Blog Posts ──
   const blogPostRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: post.date ? new Date(post.date).toISOString() : buildDate,
@@ -92,7 +115,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.70,
   }));
 
-  // ── 3. High-Intent Master Keyword Hub Pages (10,000 URLs for Google Impressions Dominance) ──
+  // ── 4. High-Intent Master Keyword Hub Pages (10,000 URLs for Google Impressions Dominance) ──
   const pseoRoutes: MetadataRoute.Sitemap = matrix.slice(0, 10000).map((page) => ({
     url: `${baseUrl}/${page.slug}`,
     lastModified: buildDate,
@@ -100,5 +123,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: page.category === 'Master Real Estate Hub' ? 0.90 : 0.80,
   }));
 
-  return [...corePillarPages, ...blogPostRoutes, ...pseoRoutes];
+  return [...corePillarPages, ...pillarIntentRoutes, ...blogPostRoutes, ...pseoRoutes];
 }

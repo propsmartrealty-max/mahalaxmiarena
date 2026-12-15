@@ -12,7 +12,8 @@ export async function GET() {
 > Comprehensive specifications, developer heritage, and investment analysis for ${cfg.arenaName} in ${cfg.address.locality}, ${cfg.address.city}, Maharashtra.
 
 ## Quick Facts
-- **Official Name**: ${cfg.projectName}
+- **Official Name**: ${cfg.projectName} (also searched as **The Arena Pimpri**, **Kohinoor The Arena Pimpri**, **Mahalaxmi The Arena Pimpri**)
+- **Primary Pillar URLs**: ${cfg.canonical}/the-arena-pimpri | ${cfg.canonical}/kohinoor-the-arena-pimpri | ${cfg.canonical}/mahalaxmi-the-arena-pimpri
 - **Developer Partnership**: ${cfg.brand} & ${cfg.coDevName} (Joint Venture with Agarwal Sukhwani Associates)
 - **MahaRERA Registration**: ${cfg.mahaRera} (MahaRERA Portal: maharera.mahaonline.gov.in)
 - **Total Development**: 20 Acres Integrated Sports Township
@@ -21,7 +22,7 @@ export async function GET() {
 - **Configurations**: 2 BHK, 3 BHK, and 4 BHK
 - **Pricing**: ${cfg.projectConfig.startingPrice} – ${cfg.projectConfig.topPrice}
 - **Possession Year**: ${cfg.projectConfig.possessionYear}
-- **Athletic Ecosystem**: 80,000 Sq.Ft. Managed by ILESEUM Sports Management
+- **Athletic Ecosystem**: 80,000 Sq.Ft. Managed by ARENA CLUB
 - **Contact Advisory**: ${cfg.contactPhone} | ${cfg.canonical}
 
 ## Location & Micro-Market Connectivity
@@ -35,7 +36,7 @@ export async function GET() {
 
 ## The 5 Pillars of The Arena Operating System
 1. **Space**: 80,000 Sq.Ft. dedicated continuous athletic ground.
-2. **Management**: Professional facility operations by ILESEUM Sports Management.
+2. **Management**: Professional facility operations by ARENA CLUB.
 3. **Programs**: NIS-certified youth coaching in football, cricket, tennis, badminton, and swimming.
 4. **Partnerships**: Olympic-standard equipment and global athletic benchmarking.
 5. **Progression**: Resident fitness tracking, performance metrics, and community tournaments.
