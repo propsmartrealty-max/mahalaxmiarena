@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = cfg.canonical;
   const buildDate = new Date().toISOString();
 
-  const matrix = generatePSEOMatrix();
+  const matrix = generatePSEOMatrix(10000);
   const posts = getBlogPosts();
 
   // ── 1. Core Pillar Pages (Strictly matching host domain) ──

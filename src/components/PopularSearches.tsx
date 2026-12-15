@@ -1,17 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import { generatePSEOMatrix } from '@/lib/pseo-data';
+import { getMasterHubPages } from '@/lib/pseo-data';
 
 export default function PopularSearches() {
-  const matrix = generatePSEOMatrix();
-  
-  // Curate top high-intent keyword hubs from the master matrix
-  const topHubs = matrix.filter(p => 
-    p.category === "Master Real Estate Hub" || 
-    p.slug.includes("pcmc-metro") || 
-    p.slug.includes("kohinoor-world-towers") ||
-    p.slug.includes("pimpri-madhe")
-  ).slice(0, 50);
+  // Lightweight Master Hub list (avoids building 31k+ pSEO objects during SSR)
+  const topHubs = getMasterHubPages().slice(0, 50);
 
   return (
     <section style={{ padding: '4rem 0', background: '#090514', borderTop: '1px solid rgba(255,255,255,0.05)' }}>

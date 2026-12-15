@@ -68,12 +68,26 @@ const PROPERTY_TYPES = [
   "luxury-flats", "penthouse", "duplex", "flat", "apartment", "housing", "homes-for-sale",
 ];
 
-export function generatePSEOMatrix(): PSEOPageData[] {
-  const pages: PSEOPageData[] = [];
+export function getMasterHubPages(): PSEOPageData[] {
+  if (_cachedMasterHubs) return _cachedMasterHubs;
+  const edge = COMPETITOR_CONTEXT["pimpri"] || "Setting a new benchmark for luxury living in PCMC.";
+  const hubs: PSEOPageData[] = MASTER_CUSTOM_PAGES.map((cp) => ({
+    slug: cp.slug,
+    title: cp.title,
+    h1: cp.h1,
+    description: `Explore ${cp.h1} at The Arena by Mahalaxmi Group and Kohinoor Group. Featuring 2, 3 & 4 BHK luxury residences in an 80,000 Sq.Ft. sports township near PCMC Metro & KWT. Starting at ₹${cp.price}. ${edge}`,
+    keyword: cp.keyword,
+    price: cp.price,
+    bhk: cp.bhk,
+    location: cp.location,
+    category: "Master Real Estate Hub",
+  }));
+  _cachedMasterHubs = hubs;
+  _cachedMasterHubMap = new Map(hubs.map((p) => [p.slug, p]));
+  return hubs;
+}
 
-  // ── LAYER 0 (PRIORITY 1): MASTER KEYWORD INJECTION GRID ───────────
-  // Placed first so all Master Hubs are guaranteed in sitemap.xml
-  const masterCustomPages = [
+const MASTER_CUSTOM_PAGES = [
     // 0. Exact-Match "The Arena Pimpri" & "Kohinoor The Arena Pimpri" Dominance
     { slug: "the-arena-pimpri-pune", title: "The Arena Pimpri Pune | Kohinoor & Mahalaxmi 2, 3 & 4 BHK", h1: "The Arena Pimpri Pune", keyword: "the arena pimpri pune", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri, Pune" },
     { slug: "the-arena-pimpri-price-list", title: "The Arena Pimpri Price List 2026 | 2, 3 & 4 BHK Cost Sheet", h1: "The Arena Pimpri Price List", keyword: "the arena pimpri price", price: "1.20 Cr", bhk: "2, 3 & 4 BHK", location: "Pimpri" },
@@ -161,36 +175,30 @@ export function generatePSEOMatrix(): PSEOPageData[] {
     { slug: "commercial-property-near-kohinoor-world-towers-pimpri", title: "Commercial Property & Office Spaces Near Kohinoor World Towers Pimpri", h1: "Commercial Property Near Kohinoor World Towers", keyword: "commercial property near kohinoor world towers", price: "1.20 Cr", bhk: "Commercial & Resid.", location: "KWT Pimpri" },
   ];
 
-  for (const cp of masterCustomPages) {
-    const edge = COMPETITOR_CONTEXT["pimpri"] || "Setting a new benchmark for luxury living in PCMC.";
-    pages.push({
-      slug: cp.slug,
-      title: cp.title,
-      h1: cp.h1,
-      description: `Explore ${cp.h1} at The Arena by Mahalaxmi Group and Kohinoor Group. Featuring 2, 3 & 4 BHK luxury residences in an 80,000 Sq.Ft. sports township near PCMC Metro & KWT. Starting at ₹${cp.price}. ${edge}`,
-      keyword: cp.keyword,
-      price: cp.price,
-      bhk: cp.bhk,
-      location: cp.location,
-      category: "Master Real Estate Hub",
-    });
-  }
+const PRICE_RANGES = [
+  { slug: "flats-1-2-crore", label: "Flats Starting 1.2 Crore", price: "1.20 Cr", bhk: "2 BHK" },
+  { slug: "flats-under-1-5-crore", label: "Flats Under 1.5 Crore", price: "1.20 Cr", bhk: "2 BHK" },
+  { slug: "flats-under-2-crore", label: "Flats Under 2 Crore", price: "1.75 Cr", bhk: "3 BHK" },
+  { slug: "luxury-flats-above-2-crore", label: "Luxury Flats Above 2 Crore", price: "2.95 Cr", bhk: "4 BHK" },
+  { slug: "flats-1-5-crore", label: "Flats at 1.5 Crore", price: "1.75 Cr", bhk: "3 BHK" },
+  { slug: "flats-2-crore", label: "Flats at 2 Crore", price: "2.05 Cr", bhk: "3 BHK" },
+];
+
+export function generatePSEOMatrix(limit?: number): PSEOPageData[] {
+  if (!limit && _cachedMatrix) return _cachedMatrix;
+  const pages: PSEOPageData[] = [...getMasterHubPages()];
+  const seen = new Set<string>(pages.map((p) => p.slug));
 
   // ── LAYER 3: Price-Range Segment Pages ────────────────────────────
-  const PRICE_RANGES = [
-    { slug: "flats-1-2-crore", label: "Flats Starting 1.2 Crore", price: "1.20 Cr", bhk: "2 BHK" },
-    { slug: "flats-under-1-5-crore", label: "Flats Under 1.5 Crore", price: "1.20 Cr", bhk: "2 BHK" },
-    { slug: "flats-under-2-crore", label: "Flats Under 2 Crore", price: "1.75 Cr", bhk: "3 BHK" },
-    { slug: "luxury-flats-above-2-crore", label: "Luxury Flats Above 2 Crore", price: "2.95 Cr", bhk: "4 BHK" },
-    { slug: "flats-1-5-crore", label: "Flats at 1.5 Crore", price: "1.75 Cr", bhk: "3 BHK" },
-    { slug: "flats-2-crore", label: "Flats at 2 Crore", price: "2.05 Cr", bhk: "3 BHK" },
-  ];
-
   for (const pr of PRICE_RANGES) {
     for (const loc of MICRO_MARKETS.slice(0, 25)) {
+      if (limit && pages.length >= limit) return pages;
+      const slug = `${pr.slug}-${loc}`;
+      if (seen.has(slug)) continue;
+      seen.add(slug);
       const locDisplay = capitalize(loc.replace(/-/g, ' '));
       pages.push({
-        slug: `${pr.slug}-${loc}`,
+        slug,
         title: `${pr.label} in ${locDisplay} PCMC | The Arena`,
         h1: `${pr.label} in ${locDisplay}`,
         description: `Find ${pr.label.toLowerCase()} in ${locDisplay}. The Arena offers premium ${pr.bhk} residences starting ₹${pr.price} in Pimpri Chinchwad's premier sports township near PCMC Metro.`,
@@ -207,7 +215,10 @@ export function generatePSEOMatrix(): PSEOPageData[] {
   for (const loc of MICRO_MARKETS) {
     for (const bhk of BHK_CONFIGS) {
       for (const intent of INTENTS) {
+        if (limit && pages.length >= limit) return pages;
         const slug = `${intent}-${bhk.val}-flats-${loc}`;
+        if (seen.has(slug)) continue;
+        seen.add(slug);
         const locDisplay = capitalize(loc.replace(/-/g, ' '));
         const intentDisplay = capitalize(intent.replace(/-/g, ' '));
         const edge = COMPETITOR_CONTEXT[loc] || `A premium alternative to standard projects in ${locDisplay}.`;
@@ -231,7 +242,10 @@ export function generatePSEOMatrix(): PSEOPageData[] {
   for (const loc of MICRO_MARKETS) {
     for (const intent of INTENTS) {
       for (const ptype of PROPERTY_TYPES) {
+        if (limit && pages.length >= limit) return pages;
         const slug = `${intent}-${ptype}-${loc}`;
+        if (seen.has(slug)) continue;
+        seen.add(slug);
         const locDisplay = capitalize(loc.replace(/-/g, ' '));
         const intentDisplay = capitalize(intent.replace(/-/g, ' '));
         const ptypeDisplay = capitalize(ptype.replace(/-/g, ' '));
@@ -252,20 +266,102 @@ export function generatePSEOMatrix(): PSEOPageData[] {
     }
   }
 
-  // Deduplicate by slug
-  _cachedMatrix = Array.from(new Map(pages.map(item => [item.slug, item])).values());
-  _cachedMap = new Map(_cachedMatrix.map(p => [p.slug, p]));
-  return _cachedMatrix;
+  if (!limit) {
+    _cachedMatrix = pages;
+  }
+  return pages;
 }
 
+let _cachedMasterHubs: PSEOPageData[] | null = null;
+let _cachedMasterHubMap: Map<string, PSEOPageData> | null = null;
 let _cachedMatrix: PSEOPageData[] | null = null;
-let _cachedMap: Map<string, PSEOPageData> | null = null;
+
+const INTENT_SET = new Set(INTENTS);
+const PTYPE_SET = new Set(PROPERTY_TYPES);
+const BHK_MAP = new Map(BHK_CONFIGS.map((b) => [b.val, b]));
+const TOP_25_LOCS = new Set(MICRO_MARKETS.slice(0, 25));
+const LOCS_BY_LEN = [...MICRO_MARKETS].sort((a, b) => b.length - a.length);
 
 export function getPSEOPageData(slug: string): PSEOPageData | undefined {
-  if (!_cachedMap) {
-    generatePSEOMatrix();
+  if (!_cachedMasterHubMap) {
+    getMasterHubPages();
   }
-  return _cachedMap?.get(slug);
+  const masterHit = _cachedMasterHubMap?.get(slug);
+  if (masterHit) return masterHit;
+
+  // O(1) pattern resolution without building 31k+ objects on Cloudflare Workers
+  const loc = LOCS_BY_LEN.find((l) => slug.endsWith(`-${l}`));
+  if (!loc) return undefined;
+
+  const prefix = slug.slice(0, slug.length - loc.length - 1);
+  const locDisplay = capitalize(loc.replace(/-/g, ' '));
+
+  // Layer 3: Price Range
+  if (TOP_25_LOCS.has(loc)) {
+    const pr = PRICE_RANGES.find((p) => p.slug === prefix);
+    if (pr) {
+      return {
+        slug,
+        title: `${pr.label} in ${locDisplay} PCMC | The Arena`,
+        h1: `${pr.label} in ${locDisplay}`,
+        description: `Find ${pr.label.toLowerCase()} in ${locDisplay}. The Arena offers premium ${pr.bhk} residences starting ₹${pr.price} in Pimpri Chinchwad's premier sports township near PCMC Metro.`,
+        keyword: `${pr.label.toLowerCase()} in ${loc.replace(/-/g, ' ')}`,
+        price: pr.price,
+        bhk: pr.bhk,
+        location: locDisplay,
+        category: pr.label,
+      };
+    }
+  }
+
+  // Layer 2: ${intent}-${bhk.val}-flats
+  for (const [bhkVal, bhk] of BHK_MAP.entries()) {
+    const marker = `-${bhkVal}-flats`;
+    if (prefix.endsWith(marker)) {
+      const intent = prefix.slice(0, prefix.length - marker.length);
+      if (INTENT_SET.has(intent)) {
+        const intentDisplay = capitalize(intent.replace(/-/g, ' '));
+        const edge = COMPETITOR_CONTEXT[loc] || `A premium alternative to standard projects in ${locDisplay}.`;
+        return {
+          slug,
+          title: `Buy ${intentDisplay} ${bhk.display} Flats in ${locDisplay} | The Arena`,
+          h1: `${intentDisplay} ${bhk.display} Flats in ${locDisplay}`,
+          description: `Looking for ${intentDisplay.toLowerCase()} ${bhk.display} flats in ${locDisplay}? The Arena offers premium ${bhk.display} homes starting ₹${bhk.price} with an 80,000 Sq.Ft. sports ecosystem by ARENA CLUB. ${edge}`,
+          keyword: `${intent.replace(/-/g, ' ')} ${bhk.display.toLowerCase()} flats in ${loc.replace(/-/g, ' ')}`,
+          price: bhk.price,
+          bhk: bhk.display,
+          location: locDisplay,
+          category: bhk.display,
+        };
+      }
+    }
+  }
+
+  // Layer 1: ${intent}-${ptype}
+  for (const ptype of PTYPE_SET) {
+    const marker = `-${ptype}`;
+    if (prefix.endsWith(marker)) {
+      const intent = prefix.slice(0, prefix.length - marker.length);
+      if (INTENT_SET.has(intent)) {
+        const intentDisplay = capitalize(intent.replace(/-/g, ' '));
+        const ptypeDisplay = capitalize(ptype.replace(/-/g, ' '));
+        const edge = COMPETITOR_CONTEXT[loc] || `Setting a new benchmark for luxury living in ${locDisplay}.`;
+        return {
+          slug,
+          title: `${intentDisplay} ${ptypeDisplay} in ${locDisplay} | The Arena PCMC`,
+          h1: `${intentDisplay} ${ptypeDisplay} in ${locDisplay}`,
+          description: `Discover ${intentDisplay.toLowerCase()} ${ptypeDisplay.toLowerCase()} in ${locDisplay}. The Arena by Mahalaxmi & Kohinoor Group — 80,000 sq.ft. sports township with 2, 3 & 4 BHK luxury residences. ${edge}`,
+          keyword: `${intent.replace(/-/g, ' ')} ${ptype.replace(/-/g, ' ')} ${loc.replace(/-/g, ' ')}`,
+          price: "1.20 Cr",
+          bhk: "2, 3 & 4 BHK",
+          location: locDisplay,
+          category: ptypeDisplay,
+        };
+      }
+    }
+  }
+
+  return undefined;
 }
 
 function capitalize(s: string) {
