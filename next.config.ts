@@ -114,9 +114,18 @@ const nextConfig: NextConfig = {
         ],
       },
 
+      {
+        source: '/api/markdown',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400' },
+          { key: 'Vary', value: 'Accept, Host, Accept-Encoding' },
+          { key: 'X-Robots-Tag', value: 'index, follow' },
+        ],
+      },
+
       // ── RULE 6: All other internal API routes — no cache, no index ──
       {
-        source: '/api/((?!og|favicon|ai-context).*)',
+        source: '/api/((?!og|favicon|ai-context|markdown).*)',
         headers: [
           { key: 'Cache-Control', value: 'no-store, no-cache, must-revalidate' },
           { key: 'X-Robots-Tag', value: 'noindex, nofollow' },

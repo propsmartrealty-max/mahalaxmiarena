@@ -37,7 +37,7 @@ export function middleware(request: NextRequest) {
   const isPreview = finalHost.includes('vercel.app') || finalHost.includes('localhost');
 
   function applyDiscoveryHeaders(response: NextResponse) {
-    response.headers.set('Vary', 'Host, Accept-Encoding');
+    response.headers.set('Vary', 'Accept, Host, Accept-Encoding');
     response.headers.set('X-Content-Type-Options', 'nosniff');
     if (isPreview) {
       response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
@@ -58,6 +58,29 @@ export function middleware(request: NextRequest) {
       );
     }
     return response;
+  }
+
+  // ── Markdown for Agents (Accept: text/markdown Content Negotiation) ──
+  const acceptHeader = (request.headers.get('accept') || '').toLowerCase();
+  const pathname = request.nextUrl.pathname;
+  const isNonHtmlRoute =
+    pathname.endsWith('.xml') ||
+    pathname.endsWith('.txt') ||
+    pathname.endsWith('.json') ||
+    pathname.endsWith('.png') ||
+    pathname.endsWith('.ico') ||
+    pathname.endsWith('.webmanifest') ||
+    pathname.startsWith('/.well-known');
+
+  if (acceptHeader.includes('text/markdown') && !isNonHtmlRoute) {
+    const mdUrl = request.nextUrl.clone();
+    mdUrl.pathname = '/api/markdown';
+    mdUrl.searchParams.set('path', pathname);
+    return applyDiscoveryHeaders(
+      NextResponse.rewrite(mdUrl, {
+        request: { headers: requestHeaders },
+      })
+    );
   }
 
   // ── Domain-based root routing ──
