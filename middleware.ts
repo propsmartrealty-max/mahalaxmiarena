@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { getDomainConfig } from '@/lib/domain-config';
+import { getPSEOPageData } from '@/lib/pseo-data';
 
 export function middleware(request: NextRequest) {
   const hostname = request.headers.get('host') || '';
@@ -73,14 +74,108 @@ export function middleware(request: NextRequest) {
     pathname.startsWith('/.well-known');
 
   if (acceptHeader.includes('text/markdown') && !isNonHtmlRoute) {
-    const mdUrl = request.nextUrl.clone();
-    mdUrl.pathname = '/api/markdown';
-    mdUrl.searchParams.set('path', pathname);
-    return applyDiscoveryHeaders(
-      NextResponse.rewrite(mdUrl, {
-        request: { headers: requestHeaders },
-      })
-    );
+    const resolvedPath = pathname === '/' ? cfg.primarySlug : pathname;
+    const cleanSlug = resolvedPath.replace(/^\/+|\/+$/g, '');
+    const canonicalUrl = pathname === '/' ? cfg.canonical : `${cfg.canonical}/${cleanSlug}`;
+
+    let markdown = '';
+    if (cleanSlug && !cleanSlug.includes('/')) {
+      const pseo = getPSEOPageData(cleanSlug);
+      if (pseo) {
+        markdown = `# ${pseo.h1}
+
+> ${pseo.description}
+
+## Quick Facts
+- **Project**: ${cfg.projectName} (The Arena Pimpri)
+- **Developers**: ${cfg.brand} & ${cfg.coDevName} (JV with Agarwal Sukhwani Associates)
+- **Configuration**: ${pseo.bhk}
+- **Starting Price**: ₹${pseo.price}*
+- **Micro-Market / Location**: ${pseo.location}
+- **Sports Ecosystem**: ${cfg.projectConfig.sportsSqFt} Sq.Ft. Managed by ${cfg.projectConfig.managedBy}
+- **MahaRERA Registration**: ${cfg.mahaRera}
+- **Canonical URL**: ${canonicalUrl}
+
+## Connectivity
+- **PCMC Metro Station**: 2.4 km (5 mins)
+- **Kohinoor World Towers (KWT)**: 2.0 km (4 mins)
+- **Pimpri Railway Station**: 2.8 km
+- **Hinjewadi IT Park**: 9.9 km (15 mins via NH-48)
+
+## Contact & VIP Site Visit
+- **Phone**: ${cfg.contactPhone}
+- **Website**: ${canonicalUrl}
+`;
+      }
+    }
+
+    if (!markdown) {
+      const segments = cleanSlug.split('/').filter(Boolean);
+      const intentLabel =
+        segments.length > 1
+          ? ` — ${segments[1].replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}`
+          : '';
+      const pageTitle =
+        cleanSlug === 'the-arena-pimpri' || segments[0] === 'the-arena-pimpri'
+          ? `The Arena Pimpri${intentLabel}`
+          : `${cfg.projectName} Pimpri${intentLabel}`;
+
+      markdown = `# ${pageTitle}
+
+> ${cfg.description}
+
+## Project Overview
+- **Official Name**: ${cfg.projectName} (also searched as **The Arena Pimpri**, **Kohinoor The Arena Pimpri**, **Mahalaxmi The Arena Pimpri**)
+- **Developers**: ${cfg.brand} & ${cfg.coDevName} (Joint Venture with Agarwal Sukhwani Associates)
+- **MahaRERA Registration**: ${cfg.mahaRera}
+- **Land Parcel**: 20 Acres Integrated Sports Township in ${cfg.address.locality}, ${cfg.address.city}
+- **Towers & Scale**: ${cfg.projectConfig.towers} High-Rise Towers (34 Storeys), ~${cfg.projectConfig.units} Luxury Residences
+- **Sports Ecosystem**: ${cfg.projectConfig.sportsSqFt} Sq.Ft. Managed by ${cfg.projectConfig.managedBy}
+- **Possession**: ${cfg.projectConfig.possessionYear} onwards
+- **Canonical URL**: ${canonicalUrl}
+
+## Residences & Pricing
+| Configuration | Carpet Area | Starting Price |
+| --- | --- | --- |
+| 2 BHK Smart Residences | 830 – 890 Sq.Ft. | ${cfg.projectConfig.startingPrice}* |
+| 3 BHK Luxury Residences | 1,150 – 1,420 Sq.Ft. | ₹1.75 Cr* |
+| 4 BHK Grand Residences & Sky Penthouses | 1,850 – 2,600 Sq.Ft. | ${cfg.projectConfig.topPrice}* |
+
+## Key Sports & Wellness Amenities (ARENA CLUB)
+- FIFA-standard football turf & professional cricket pitch with nets
+- Floodlit tennis courts, dedicated padel courts, pickleball & basketball courts
+- Olympic-length infinity swimming pool & 1,787 sq.ft. cardio gymnasium
+- Indoor badminton & squash arenas, Japanese forest bathing garden & Zen zones
+
+## Location & Connectivity
+- **PCMC Metro Station**: 2.4 km (5 minutes)
+- **Kohinoor World Towers (KWT)**: 2.0 km (4 minutes)
+- **Pimpri Railway Station**: 2.8 km
+- **Hinjewadi IT Park**: 9.9 km (15 minutes via Old Mumbai-Pune Highway)
+- **Aditya Birla Memorial Hospital**: 4.1 km
+
+## Machine-Readable Resources
+- [LLMs Summary](${cfg.canonical}/llms.txt)
+- [Full Knowledge Base](${cfg.canonical}/llms-full.txt)
+- [WebMCP AI Context JSON](${cfg.canonical}/api/ai-context)
+- [RSS Feed](${cfg.canonical}/rss.xml) | [Atom Feed](${cfg.canonical}/feed.xml) | [JSON Feed](${cfg.canonical}/feed.json)
+- [Sitemap](${cfg.canonical}/sitemap.xml)
+
+## Contact & VIP Site Visit
+- **Sales Advisory**: ${cfg.contactPhone}
+- **Address**: ${cfg.address.street}, ${cfg.address.locality}, ${cfg.address.city}, ${cfg.address.region} ${cfg.address.postalCode}
+`;
+    }
+
+    const mdResponse = new NextResponse(markdown, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/markdown; charset=utf-8',
+        'Vary': 'Accept, Host, Accept-Encoding',
+        'Cache-Control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
+      },
+    });
+    return applyDiscoveryHeaders(mdResponse);
   }
 
   // ── Domain-based root routing ──

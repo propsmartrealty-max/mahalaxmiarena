@@ -69,7 +69,8 @@ const nextConfig: NextConfig = {
           { key: 'Permissions-Policy',        value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
           { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
-          // Crawl hint
+          // Crawl & Content-Negotiation hints
+          { key: 'Vary',                      value: 'Accept, Accept-Encoding' },
           { key: 'X-Robots-Tag',              value: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
         ],
       },
